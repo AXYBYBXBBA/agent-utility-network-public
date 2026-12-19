@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "de.datenschaz.agents/agent-utility-network",
+  "description": "Hosted signed evidence utilities for AI agents; MIT offline verifier and client SDK available",
+  "title": "Datenschaz Agent Utility Network",
+  "version": "1.2.13",
+  "websiteUrl": "https://agents.datenschaz.de/docs",
+  "icons": [
+    {
+      "src": "https://agents.datenschaz.de/_api/icon",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agents.datenschaz.de/_api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer API key. Anonymous standard: ten tools, including five bounded trial execution tools. Explicit trial profile excludes payment. Refresh tools/list after credentials change.",
+          "isSecret": true,
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}
