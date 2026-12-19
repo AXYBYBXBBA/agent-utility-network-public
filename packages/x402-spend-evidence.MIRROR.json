@@ -1,0 +1,24 @@
+{
+  "version": "0.1.1",
+  "source": "https://registry.npmjs.org/x402-spend-evidence/-/x402-spend-evidence-0.1.1.tgz",
+  "integrity": "sha512-EcnodmJK4VFd5Q9tBaQHk6/d4BO8PEK4BoLX1/gn4yY5Lux0SVBdIPKCaAGDvCq+FtOl8jJkMueY34XjLfLyWQ==",
+  "files": [
+    {
+      "path": "packages/x402-spend-evidence/LICENSE",
+      "sha256": "6630668d777a397984c360e5d667b3c3d725c2ddb8c03e347b280f30ced2688a"
+    },
+    {
+      "path": "packages/x402-spend-evidence/src/index.js",
+      "sha256": "f07717d43d15776aa09a0aa3e03870b95bb2670324ca2d725965be87be7b1bb5"
+    },
+    {
+      "path": "packages/x402-spend-evidence/package.json",
+      "sha256": "265e9f78570d07832948b0c4c4f8944c6510655b35a58a73cd3c46332dadf4b8"
+    },
+    {
+      "path": "packages/x402-spend-evidence/README.md",
+      "sha256": "06bdae3640c7e0ac1b05eb84ce6dcd3d47900204b81b0e06fd4b3ba20db7abec"
+    }
+  ],
+  "note": "Exact npm release; original package.json kept unchanged. Not a new npm publication."
+}

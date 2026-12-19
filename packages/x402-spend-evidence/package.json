@@ -1,0 +1,43 @@
+{
+  "name": "x402-spend-evidence",
+  "version": "0.1.1",
+  "description": "Records supported x402 settlements and available quote evidence for signed AUN reconciliation; explicit ambiguity and optional local recovery journal.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "x402",
+    "ai-agents",
+    "agent-payments",
+    "audit",
+    "receipt",
+    "evidence",
+    "usdc",
+    "base",
+    "polygon",
+    "arbitrum",
+    "mcp",
+    "bookkeeping"
+  ],
+  "homepage": "https://agents.datenschaz.de",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AXYBYBXBBA/agent-utility-network.git",
+    "directory": "packages/x402-spend-evidence"
+  },
+  "author": "Datenschaz Deutschland UG (haftungsbeschränkt) <deutschland@datenschaz.de>",
+  "license": "MIT"
+}
