@@ -1,0 +1,2654 @@
+{
+  "format": "aun-ep-test-vectors/0.1",
+  "spec": "https://agents.datenschaz.de/spec/aun-ep-0.1.md",
+  "package_format": "AUN-EP/0.1-provisional",
+  "policy": "accept-deterministic-v1",
+  "test_keys": {
+    "warning": "Published seeds. Never trust these keys in production.",
+    "derivation": "seed = SHA-256(UTF-8 of 'AUN-EP test vector key <label> - NEVER TRUST IN PRODUCTION'); Ed25519 private key from that 32-byte seed",
+    "keys": [
+      {
+        "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+        "role": "orchestrator",
+        "seed_hex": "c231408f77a8ec93249e4a426de7fe117028260af927ee93c7f9f1a5a6a02020"
+      },
+      {
+        "key_id": "executor:MZdkt8vUBQ19MluU",
+        "role": "executor",
+        "seed_hex": "68669c6952b0ac5c52d12b124f736fcb779e98c0f660dc169a557f4cf94c08ef"
+      },
+      {
+        "key_id": "executor:L0O7l09Gb1dZeRy4",
+        "role": "executor",
+        "seed_hex": "ff2558f3a3d0f5100762d75b4860e1dec5c9411670879a5f03e85c700dd64e79"
+      }
+    ]
+  },
+  "canonicalization": {
+    "valid": [
+      {
+        "name": "key order by UTF-16 code units (non-BMP before U+E000)",
+        "json": "{\"\\ue000\":1,\"😀\":2,\"b\":3,\"a\":4,\"B\":5}",
+        "canonical": "{\"B\":5,\"a\":4,\"b\":3,\"😀\":2,\"\":1}",
+        "sha256": "6eb7ddceb8ca2dc62f54e45328a41a52bcc3477737d122a70062d3d1789ef595"
+      },
+      {
+        "name": "string escaping",
+        "json": "{\"s\":\"quote \\\" backslash \\\\ nl \\n tab \\t ctl \\u0001 del \\u007f nbsp \\u00a0 é\"}",
+        "canonical": "{\"s\":\"quote \\\" backslash \\\\ nl \\n tab \\t ctl \\u0001 del  nbsp   é\"}",
+        "sha256": "e82c87cde889220fd687a1e225581d0b3f357e82d9ac53c7fccf1bde42e21efe"
+      },
+      {
+        "name": "nested arrays and literals",
+        "json": "[null,true,false,0,-7,9007199254740991,\"\",[],{}]",
+        "canonical": "[null,true,false,0,-7,9007199254740991,\"\",[],{}]",
+        "sha256": "0fb0a6357665a3e9e8140b0cfc932cdbf9961590f2ac537f6d73fbbe5812cd70"
+      },
+      {
+        "name": "integer-valued number written with fraction",
+        "json": "{\"n\":1.0,\"m\":-0}",
+        "canonical": "{\"m\":0,\"n\":1}",
+        "sha256": "e3b6c0bec58210a991852202a6f5ae06aa52c0daca1e4388138125526d51631e"
+      }
+    ],
+    "invalid": [
+      {
+        "name": "fraction",
+        "json": "{\"n\":1.5}"
+      },
+      {
+        "name": "beyond safe integer",
+        "json": "{\"n\":9007199254740993}"
+      }
+    ]
+  },
+  "packages": [
+    {
+      "id": "valid-calc-sum",
+      "description": "Exact decimal sum with half-even rounding; everything consistent.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000001",
+          "product_id": "calc.decimal",
+          "product_version": "1.0.0",
+          "input_sha256": "77fdc5a9846d57fba09fd040584bfe9cf594328976eeeefe52df57e7456cdcb7",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "result",
+                "scale",
+                "rounding"
+              ],
+              "description": "Output contains result, scale and rounding."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "result",
+              "description": "An independent recomputation yields the identical result string."
+            }
+          ],
+          "criteria_sha256": "024cda586796efa047c51ab62cdb46a8d08e04bdfc464740bdf70b1ff8a3f5ad",
+          "declared_at": "2026-12-08T10:00:00.003Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "CHmUHDfLfCa8hX82Pr1Np3qCVcoyuP7q4QHIXyDLm8rFxLvg77lBdQ2nc6aHaFcWIcTN3_CB7xSV6V8xGHKLDw"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "op": "sum",
+          "values": [
+            "0.1",
+            "0.2",
+            "1.005"
+          ],
+          "scale": 2
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.006Z",
+          "finished_at": "2026-12-08T10:00:00.009Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "result": "1.30",
+            "scale": 2,
+            "rounding": "HALF_EVEN"
+          },
+          "output_sha256": "8f2750e4a8f5b0ad60d1f0eee311d6daa71ccfd1b004a56501fb7cdadb29c1fd",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "M_sxKpch0uabM-tBcfAdN1dQCIqffNaQPot97N1w_VBYo3BqIkmCr6povtaYzIUto9X2pCTuL_Xa4f_Uh0BlDw"
+        }
+      },
+      "expected": {
+        "decision": "ACCEPTED"
+      }
+    },
+    {
+      "id": "valid-calc-product-negative",
+      "description": "Product with negative factor and half-even tie (-2.5 x 0.5 = -1.25 -> -1.2).",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000002",
+          "product_id": "calc.decimal",
+          "product_version": "1.0.0",
+          "input_sha256": "d84a909a4f542dcb7fe8f90a2088cb45d558cdd5125d19c30204abccaffff52c",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "result",
+                "scale",
+                "rounding"
+              ],
+              "description": "Output contains result, scale and rounding."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "result",
+              "description": "An independent recomputation yields the identical result string."
+            }
+          ],
+          "criteria_sha256": "024cda586796efa047c51ab62cdb46a8d08e04bdfc464740bdf70b1ff8a3f5ad",
+          "declared_at": "2026-12-08T10:00:00.012Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "u4m2EROWwag_60xgy4M7BZmTY3pcErz26qaYttwrtC7_9gdRWRiS0oPwsAwKZF0kGhqZsWFiMf0zfDjpE8y8Cw"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "op": "product",
+          "values": [
+            "-2.5",
+            "0.5"
+          ],
+          "scale": 1
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.015Z",
+          "finished_at": "2026-12-08T10:00:00.018Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "result": "-1.2",
+            "scale": 1,
+            "rounding": "HALF_EVEN"
+          },
+          "output_sha256": "fd0761766fb75a5077057db5cc689a9d91e3abdd5db51abc5790b49f8d759dba",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "9OytOsO7R28C8W1Z2oBjy3JeRJYcdLxftL1JcW_95Mz0o8QCu7nJzKDYHTtZu2-Cjyi6XQB5Rl07Le8sOWV8Dw"
+        }
+      },
+      "expected": {
+        "decision": "ACCEPTED"
+      }
+    },
+    {
+      "id": "valid-hash-base64",
+      "description": "SHA-256 of base64 content, match = true.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000003",
+          "product_id": "hash.sha256.verify",
+          "product_version": "1.0.0",
+          "input_sha256": "4fedec47cdf430be34e846a6dff283f2a5176a8c9a0fbc54c4793546cbdf763b",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "computed_sha256",
+                "match",
+                "byte_length"
+              ],
+              "description": "Output fields present."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "computed_sha256",
+              "description": "Independent recomputation of the digest matches."
+            },
+            {
+              "id": "C3",
+              "type": "recompute_equal",
+              "field": "match",
+              "description": "Match flag equals the independent comparison."
+            }
+          ],
+          "criteria_sha256": "dd10c3d12e1c8ead655c75349fbe703453190b702dfa90245c908685abfcac81",
+          "declared_at": "2026-12-08T10:00:00.021Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "1Vv5LCHa__GAVUHL8HO9CaG0K--ZFoKFaRcYylh3Ro5jW2z-_cNk-JXDeQRQ25OkoSSH17tctIa11nRrOsrAAA"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "content": "aGVsbG8=",
+          "encoding": "base64",
+          "expected_sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.024Z",
+          "finished_at": "2026-12-08T10:00:00.027Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "computed_sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+            "match": true,
+            "byte_length": 5
+          },
+          "output_sha256": "de3f113e88465290283e0cdbe6955e33db3ad8db180bb2421af27a7702c524e6",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "XMuM_4TYm3pfKr7W9YdPHJIcMrcpfDLI8ecgc9pPD7IZuNbPWLZalgBxC0A7auwBwF-HZm25g2PKN39TDrbWDA"
+        }
+      },
+      "expected": {
+        "decision": "ACCEPTED"
+      }
+    },
+    {
+      "id": "valid-hash-mismatch-reported",
+      "description": "Digest does not match the expectation; the package truthfully reports match=false, so verification ACCEPTS the package (it proves the mismatch).",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000004",
+          "product_id": "hash.sha256.verify",
+          "product_version": "1.0.0",
+          "input_sha256": "bcf705be4229c127a8fa54ae5b7e2af8f0240d4e20c0747f2be3c018390767cc",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "computed_sha256",
+                "match",
+                "byte_length"
+              ],
+              "description": "Output fields present."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "computed_sha256",
+              "description": "Independent recomputation of the digest matches."
+            },
+            {
+              "id": "C3",
+              "type": "recompute_equal",
+              "field": "match",
+              "description": "Match flag equals the independent comparison."
+            }
+          ],
+          "criteria_sha256": "dd10c3d12e1c8ead655c75349fbe703453190b702dfa90245c908685abfcac81",
+          "declared_at": "2026-12-08T10:00:00.030Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "s80rJbuINrwN9hOkBnrkPQPJNRqzKkjffWkoLJ71HhMutg2tEaieCglgMeL1n71qv8NqMtCjdQyozlltZ6pHAQ"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "content": "hello!",
+          "encoding": "utf8",
+          "expected_sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.033Z",
+          "finished_at": "2026-12-08T10:00:00.036Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "computed_sha256": "ce06092fb948d9ffac7d1a376e404b26b7575bcc11ee05a4615fef4fec3a308b",
+            "match": false,
+            "byte_length": 6
+          },
+          "output_sha256": "c24407f0109261ebc2c1c9bc2901cc7e7545fa8bd57f2c6e191d88c2a3d31e25",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "xncLIIdptkrEz8YYyWy8-abfQLihSdlZ7ysV6OEddD0k-ZPhXbj0x6n3DOLLB_sPRuk9XG7O4eIZW21wx-b5Bg"
+        }
+      },
+      "expected": {
+        "decision": "ACCEPTED"
+      }
+    },
+    {
+      "id": "valid-claim-check-unicode",
+      "description": "Claim source check with whitespace normalisation, NFC, a non-BMP emoji (UTF-16 offsets), NO_SOURCE and UNKNOWN_SOURCE_ID.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000005",
+          "product_id": "claim.source.check",
+          "product_version": "1.0.0",
+          "input_sha256": "6467d617317ac0d18669cd2ffd5632c784f5d7aa63fa507ad760fa340afae61c",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "results",
+                "summary",
+                "sources",
+                "match",
+                "semantics"
+              ],
+              "description": "Output fields present."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "results",
+              "description": "An independent recomputation yields the identical per-claim statuses, quote hashes and offsets."
+            },
+            {
+              "id": "C3",
+              "type": "recompute_equal",
+              "field": "sources",
+              "description": "An independent recomputation yields the identical source SHA-256 bindings."
+            }
+          ],
+          "criteria_sha256": "b1a38b86da11c6be51b0bbdf01b5b844643d066b9dab9e9b80f41fc22d234d0b",
+          "declared_at": "2026-12-08T10:00:00.039Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "8hbC99K-Blyzjx_nBgsrdMfZTSyaOH-YBArSW_sljWR63URFyupPThGhWE5qfLauFpOFK0TxIjyW1A8poLSpAA"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "sources": [
+            {
+              "id": "doc1",
+              "text": "The invoice total is 1,250.00 EUR,\n  due on 15 January 2027."
+            },
+            {
+              "id": "doc2",
+              "text": "Café 😀 Prüfung: Die Frist endet am 31. März 2027. Die Frist endet am 31. März 2027."
+            }
+          ],
+          "claims": [
+            {
+              "id": "c1",
+              "claim": "Due in January 2027.",
+              "source_id": "doc1",
+              "quote": "due on 15   January 2027"
+            },
+            {
+              "id": "c2",
+              "claim": "Total is 1,500 EUR.",
+              "source_id": "doc1",
+              "quote": "total is 1,500.00 EUR"
+            },
+            {
+              "id": "c3",
+              "claim": "The customer pays on time."
+            },
+            {
+              "id": "c4",
+              "claim": "Deadline end of March.",
+              "source_id": "doc2",
+              "quote": "Die Frist endet am 31. März 2027."
+            },
+            {
+              "id": "c5",
+              "claim": "Unknown source.",
+              "source_id": "doc9",
+              "quote": "x"
+            },
+            {
+              "id": "c6",
+              "claim": "Café mentioned.",
+              "source_id": "doc2",
+              "quote": "Café 😀 Prüfung"
+            }
+          ]
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.042Z",
+          "finished_at": "2026-12-08T10:00:00.045Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "results": [
+              {
+                "id": "c1",
+                "source_id": "doc1",
+                "status": "QUOTE_FOUND",
+                "evidence_status": "REPORTED",
+                "quote_sha256": "7de81cba5958b79c09464411f6601d5ef4117442b815b7aa4d2323ee1344b5c4",
+                "occurrences": 1,
+                "first_offset": 35
+              },
+              {
+                "id": "c2",
+                "source_id": "doc1",
+                "status": "QUOTE_NOT_FOUND",
+                "evidence_status": "UNKNOWN",
+                "quote_sha256": "23c26356f6118471f6873d9d0414069254cc996813f432ec68fc053e8c5846af",
+                "occurrences": 0,
+                "first_offset": null
+              },
+              {
+                "id": "c3",
+                "source_id": null,
+                "status": "NO_SOURCE",
+                "evidence_status": "UNKNOWN",
+                "quote_sha256": null,
+                "occurrences": 0,
+                "first_offset": null
+              },
+              {
+                "id": "c4",
+                "source_id": "doc2",
+                "status": "QUOTE_FOUND",
+                "evidence_status": "REPORTED",
+                "quote_sha256": "2dbb5237e4d8bd57fb0370800587ec28e45524ebab3f17df38568248761f082e",
+                "occurrences": 2,
+                "first_offset": 17
+              },
+              {
+                "id": "c5",
+                "source_id": "doc9",
+                "status": "UNKNOWN_SOURCE_ID",
+                "evidence_status": "UNKNOWN",
+                "quote_sha256": null,
+                "occurrences": 0,
+                "first_offset": null
+              },
+              {
+                "id": "c6",
+                "source_id": "doc2",
+                "status": "QUOTE_FOUND",
+                "evidence_status": "REPORTED",
+                "quote_sha256": "93d0737f25b8f8976543d34678ec28d4710068baa52bcd62cad14d3234a40db1",
+                "occurrences": 1,
+                "first_offset": 0
+              }
+            ],
+            "summary": {
+              "total": 6,
+              "quote_found": 3,
+              "quote_not_found": 1,
+              "no_source": 1,
+              "no_quote": 0,
+              "unknown_source_id": 1
+            },
+            "sources": [
+              {
+                "id": "doc1",
+                "sha256": "4abea9c2094b998e844be8c2b1738ad6e79de1617a121c1f20cbd60ca4676b34",
+                "normalized_sha256": "dcc954ac564d017bcfed271b39960f8f91f72a2df6776015d51967bac36a572f",
+                "length": 60
+              },
+              {
+                "id": "doc2",
+                "sha256": "5920f7fd8cc2206c4961f8bda495530e4efbd5392228a917670a40ffef818381",
+                "normalized_sha256": "df7bfbd724f18ea22d53208d15057e94548c8169e8ca9b2f2ed6f426b30cc078",
+                "length": 84
+              }
+            ],
+            "match": "whitespace",
+            "offset_unit": "UTF-16 code units in the normalised source text",
+            "semantics": "QUOTE_FOUND means only that the quote occurs verbatim (after the stated normalisation) in the supplied source text. It does not establish that the source is true, current or authentic, nor that the quote supports the claim. Every other status leaves the claim UNKNOWN."
+          },
+          "output_sha256": "a6a6eb5c64f00a0009e07e01e39a33354a969f8b4a9dfd4e4718fc339af8de1f",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "QHXKlls7_Luvswy3zM0Y2KGZrPJel-2mTNHG8f2xTa0qgODteZquoSQaXZK5DG1nfQoBvdA4wwJGhX8_4320Bg"
+        }
+      },
+      "expected": {
+        "decision": "ACCEPTED"
+      }
+    },
+    {
+      "id": "escalated-json-schema",
+      "description": "JSON Schema validation: no independent re-implementation, so criterion C2 and Correctness stay UNKNOWN and governance ESCALATES.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000006",
+          "product_id": "json.schema.validate",
+          "product_version": "1.0.0",
+          "input_sha256": "22b01c6804580cdda6f433a4d93dd69d533d5847896b6ea2e4213c22870253aa",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "valid",
+                "errors",
+                "completeness",
+                "unsupported_keywords"
+              ],
+              "description": "Output fields present."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "valid",
+              "description": "Independent recomputation (where the verifier supports it) agrees on validity."
+            }
+          ],
+          "criteria_sha256": "0429b48fcdb77bfa7b96b82f67ff050a85d5281cf6b133927c298f132ef8afff",
+          "declared_at": "2026-12-08T10:00:00.048Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 2
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "eQeFh_gxEUiSeRsQNIV8r1IcYWaiG9pNXq0nHEXAk9vfbJcZjXYlrvRy2c-5lGGTZWMjFHLiKjzVsT3UbRD4AQ"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "a"
+            ]
+          },
+          "instance": {}
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.051Z",
+          "finished_at": "2026-12-08T10:00:00.054Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "valid": false,
+            "errors": [
+              {
+                "path": "$",
+                "keyword": "required",
+                "message": "missing property \"a\""
+              }
+            ],
+            "completeness": "COMPLETE",
+            "unsupported_keywords": []
+          },
+          "output_sha256": "7a9676f9a88fb26fd47acac5f690532ee5b19a33d2d8819f26fc1cf31b24499c",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 2,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "l31fqdegfK_KMAjg7XYQ5L1ArjOyzKo2eF_kLhk_pTBwzi3dU3xbV1LAeYMvcuZfjTAXOPsp7kj_NS97uEStCQ"
+        }
+      },
+      "expected": {
+        "decision": "ESCALATED"
+      }
+    },
+    {
+      "id": "rejected-false-success",
+      "description": "Executor signs a wrong result (1.31 instead of 1.30) with consistent hashes and valid signatures. Only independent recomputation catches it.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000007",
+          "product_id": "calc.decimal",
+          "product_version": "1.0.0",
+          "input_sha256": "77fdc5a9846d57fba09fd040584bfe9cf594328976eeeefe52df57e7456cdcb7",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "result",
+                "scale",
+                "rounding"
+              ],
+              "description": "Output contains result, scale and rounding."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "result",
+              "description": "An independent recomputation yields the identical result string."
+            }
+          ],
+          "criteria_sha256": "024cda586796efa047c51ab62cdb46a8d08e04bdfc464740bdf70b1ff8a3f5ad",
+          "declared_at": "2026-12-08T10:00:00.057Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "4kxt33zEu_HbGn2Z5YPbsCe58DF2HDgrxazCrFq1zVM9B_LiF_sFbtdWEAxdxKPXxlNfy5Nc2NePzjWxQ-uCBA"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "op": "sum",
+          "values": [
+            "0.1",
+            "0.2",
+            "1.005"
+          ],
+          "scale": 2
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.060Z",
+          "finished_at": "2026-12-08T10:00:00.063Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "result": "1.31",
+            "scale": 2,
+            "rounding": "HALF_EVEN"
+          },
+          "output_sha256": "f62c69f52d545ba0587ee078e3c2f7632039bde279921f99e029914d6a62838f",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "xtznewP-WybhHI42yguxXHtCRGKp_oyqbVMgloVEbn0ZyFfInl7VwQNL8fo1SmRj0O3ASnU--D6xHhCGUJYVCw"
+        }
+      },
+      "expected": {
+        "decision": "REJECTED",
+        "reasons_contain": "FALSE_SUCCESS_CLAIM_DETECTED"
+      }
+    },
+    {
+      "id": "rejected-false-claim-status",
+      "description": "Executor reports QUOTE_FOUND for an invented quote.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000008",
+          "product_id": "claim.source.check",
+          "product_version": "1.0.0",
+          "input_sha256": "3c92b3f222ab6fe6016eeab9af3685070268a6341c64d71e6bb1534b3a693a54",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "results",
+                "summary",
+                "sources",
+                "match",
+                "semantics"
+              ],
+              "description": "Output fields present."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "results",
+              "description": "An independent recomputation yields the identical per-claim statuses, quote hashes and offsets."
+            },
+            {
+              "id": "C3",
+              "type": "recompute_equal",
+              "field": "sources",
+              "description": "An independent recomputation yields the identical source SHA-256 bindings."
+            }
+          ],
+          "criteria_sha256": "b1a38b86da11c6be51b0bbdf01b5b844643d066b9dab9e9b80f41fc22d234d0b",
+          "declared_at": "2026-12-08T10:00:00.066Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "QIZ_BeE6ICJEa5kjgu5AXx4-4vyHsyW3ft_I04VENmhwcoxsTWHMW_eMGzX8QnozMDH5QmQ_8s62eVPzXgw7Cg"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "sources": [
+            {
+              "id": "d",
+              "text": "Revenue rose by 4 percent."
+            }
+          ],
+          "claims": [
+            {
+              "id": "c1",
+              "claim": "Revenue rose 40%.",
+              "source_id": "d",
+              "quote": "rose by 40 percent"
+            }
+          ]
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.069Z",
+          "finished_at": "2026-12-08T10:00:00.072Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "results": [
+              {
+                "id": "c1",
+                "source_id": "d",
+                "status": "QUOTE_FOUND",
+                "evidence_status": "REPORTED",
+                "quote_sha256": "2f76e84b2cb178fcb1fa0de055b4d1222983273dc22c9f6424b54c38edb3753d",
+                "occurrences": 1,
+                "first_offset": 8
+              }
+            ],
+            "summary": {
+              "total": 1,
+              "quote_found": 0,
+              "quote_not_found": 1,
+              "no_source": 0,
+              "no_quote": 0,
+              "unknown_source_id": 0
+            },
+            "sources": [
+              {
+                "id": "d",
+                "sha256": "a362830f47f74af8a87e63f001097e3db6506c270e1ab6213bc406faed4141e7",
+                "normalized_sha256": "a362830f47f74af8a87e63f001097e3db6506c270e1ab6213bc406faed4141e7",
+                "length": 26
+              }
+            ],
+            "match": "whitespace",
+            "offset_unit": "UTF-16 code units in the normalised source text",
+            "semantics": "QUOTE_FOUND means only that the quote occurs verbatim (after the stated normalisation) in the supplied source text. It does not establish that the source is true, current or authentic, nor that the quote supports the claim. Every other status leaves the claim UNKNOWN."
+          },
+          "output_sha256": "9294d4087f923444af2f921e67094e4abb950956c43ca423f04975ac0ffe5979",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "QeZ3x5gEQBpyfK5fK5qTpzLfMx_pArVGRa4oX2fTi19LJkYqnvWrMS8yxo68bS68RDPIuv7OhWAEm4LZdhZbDA"
+        }
+      },
+      "expected": {
+        "decision": "REJECTED",
+        "reasons_contain": "FALSE_SUCCESS_CLAIM_DETECTED"
+      }
+    },
+    {
+      "id": "rejected-tampered-after-signing",
+      "description": "Result edited after the executor signed; output hash and executor signature no longer match.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000009",
+          "product_id": "calc.decimal",
+          "product_version": "1.0.0",
+          "input_sha256": "f2d5c54529b83b798eebfe55f9bb8cb66d8163c71385fda24341bc184ed7432c",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "result",
+                "scale",
+                "rounding"
+              ],
+              "description": "Output contains result, scale and rounding."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "result",
+              "description": "An independent recomputation yields the identical result string."
+            }
+          ],
+          "criteria_sha256": "024cda586796efa047c51ab62cdb46a8d08e04bdfc464740bdf70b1ff8a3f5ad",
+          "declared_at": "2026-12-08T10:00:00.075Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "62LG8KXnRkZrQQTaoPhZ1KElRZ6Gkfqvs8U010HOgDl6MExZZzCmTpH0Zjw4DH7TmnqkzE7Z5OgsbYm8Ktj9BQ"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "op": "sum",
+          "values": [
+            "10",
+            "5"
+          ],
+          "scale": 0
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.078Z",
+          "finished_at": "2026-12-08T10:00:00.081Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "result": "16",
+            "scale": 0,
+            "rounding": "HALF_EVEN"
+          },
+          "output_sha256": "f4c8117fdfa3008fe1e03bc1f0034fec6763a56515e006738b89c935634ec2d0",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "wCnMwtVLgFsg7OKxixMDCfNdoN29ON1nsHvQMe_zy6R3vak1d5KOaec19SgFueo5WC5xvZ_3S5pjwjB4fTdUAw"
+        }
+      },
+      "expected": {
+        "decision": "REJECTED"
+      }
+    },
+    {
+      "id": "rejected-input-swapped",
+      "description": "Disclosed input replaced after signing; input hash mismatch.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000010",
+          "product_id": "calc.decimal",
+          "product_version": "1.0.0",
+          "input_sha256": "f2d5c54529b83b798eebfe55f9bb8cb66d8163c71385fda24341bc184ed7432c",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "result",
+                "scale",
+                "rounding"
+              ],
+              "description": "Output contains result, scale and rounding."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "result",
+              "description": "An independent recomputation yields the identical result string."
+            }
+          ],
+          "criteria_sha256": "024cda586796efa047c51ab62cdb46a8d08e04bdfc464740bdf70b1ff8a3f5ad",
+          "declared_at": "2026-12-08T10:00:00.084Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "nj_lw7w1pF6-szqX8TS32RlAx9uLWmuB8pE_jh1qebuFfAYorfN90nbJdgF2VUKdLYmLMCOFY7oD_nE1p1NODg"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "op": "sum",
+          "values": [
+            "10",
+            "6"
+          ],
+          "scale": 0
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.087Z",
+          "finished_at": "2026-12-08T10:00:00.090Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "result": "15",
+            "scale": 0,
+            "rounding": "HALF_EVEN"
+          },
+          "output_sha256": "f4c8117fdfa3008fe1e03bc1f0034fec6763a56515e006738b89c935634ec2d0",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "loTzIY1WuAM_bU_emcjh-h68pnPReYhLFpph9gk1fTCtmOiTF2JsfcsuMx9Pc3PuDsyjS8lj-St2cuPMA1InAQ"
+        }
+      },
+      "expected": {
+        "decision": "REJECTED"
+      }
+    },
+    {
+      "id": "rejected-unknown-key",
+      "description": "Executor signature made with a key that is not a trust anchor.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000011",
+          "product_id": "calc.decimal",
+          "product_version": "1.0.0",
+          "input_sha256": "b51ae2cd824e8c50c8ef753e5ce93fc432b5ed0549a89f6976977ab98a78774d",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "result",
+                "scale",
+                "rounding"
+              ],
+              "description": "Output contains result, scale and rounding."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "result",
+              "description": "An independent recomputation yields the identical result string."
+            }
+          ],
+          "criteria_sha256": "024cda586796efa047c51ab62cdb46a8d08e04bdfc464740bdf70b1ff8a3f5ad",
+          "declared_at": "2026-12-08T10:00:00.093Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "6fVYRf9w7n-j8GlWWfUwHBd6kEOCOSPEcc17gse8XBYNGycRzLVJ4ykItw0-mr-0LvxbHf_aIdF3nDPsgg6EAw"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "op": "sum",
+          "values": [
+            "1",
+            "1"
+          ],
+          "scale": 0
+        },
+        "execution": {
+          "executor_id": "executor:L0O7l09Gb1dZeRy4",
+          "started_at": "2026-12-08T10:00:00.096Z",
+          "finished_at": "2026-12-08T10:00:00.099Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "result": "2",
+            "scale": 0,
+            "rounding": "HALF_EVEN"
+          },
+          "output_sha256": "687c5fbfccf88dca55a32b229572c1fd6300fc99fc0a049bd59abb653cb703a5",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:L0O7l09Gb1dZeRy4",
+          "sig": "vU5zeeqEIaDVjQMBiuFCI8uE24fqt5nRGDWmF1a4V5vmJQ559zSFPKzwtEyZacq8QS0vsut9hEQ7ghcmXVq2BA"
+        }
+      },
+      "expected": {
+        "decision": "REJECTED"
+      }
+    },
+    {
+      "id": "rejected-role-swap",
+      "description": "Task signed with the executor key instead of the orchestrator key.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000012",
+          "product_id": "calc.decimal",
+          "product_version": "1.0.0",
+          "input_sha256": "b51ae2cd824e8c50c8ef753e5ce93fc432b5ed0549a89f6976977ab98a78774d",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "result",
+                "scale",
+                "rounding"
+              ],
+              "description": "Output contains result, scale and rounding."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "result",
+              "description": "An independent recomputation yields the identical result string."
+            }
+          ],
+          "criteria_sha256": "024cda586796efa047c51ab62cdb46a8d08e04bdfc464740bdf70b1ff8a3f5ad",
+          "declared_at": "2026-12-08T10:00:00.102Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "AjKEx67uclZLdsmqiae9gujmzzljk-X6NlyvuXyNLEA5_oXXcfN8YcgBxR3um63M6ZZJ46cBWjQOJpIqKxVFBg"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "op": "sum",
+          "values": [
+            "1",
+            "1"
+          ],
+          "scale": 0
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.105Z",
+          "finished_at": "2026-12-08T10:00:00.108Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "result": "2",
+            "scale": 0,
+            "rounding": "HALF_EVEN"
+          },
+          "output_sha256": "687c5fbfccf88dca55a32b229572c1fd6300fc99fc0a049bd59abb653cb703a5",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "tpnxUOfSMQ_aEd_HdSd9uCNHNCuCm23T7AtvUg0Lw9h-f_5cGGHdh5VN7DOiokytGOUoegwFGBi3O7diIDbtDQ"
+        }
+      },
+      "expected": {
+        "decision": "REJECTED"
+      }
+    },
+    {
+      "id": "rejected-criteria-after-start",
+      "description": "Criteria declared after execution started; temporal binding fails.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000013",
+          "product_id": "calc.decimal",
+          "product_version": "1.0.0",
+          "input_sha256": "da0cc0989efc46f0abf8a20ed6b4f453c5f2e60eb7cbe8c39009ae550ec4d7e7",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "result",
+                "scale",
+                "rounding"
+              ],
+              "description": "Output contains result, scale and rounding."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "result",
+              "description": "An independent recomputation yields the identical result string."
+            }
+          ],
+          "criteria_sha256": "024cda586796efa047c51ab62cdb46a8d08e04bdfc464740bdf70b1ff8a3f5ad",
+          "declared_at": "2026-12-08T10:00:00.111Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "LU80lJTgdOHbgvBJNtZjYhjXNgvoyp2khYiOD9pt0w00zGFBIgNGX7iNDsQ2bmnKUuUV6xfeyx-dnfhdokI3Aw"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "op": "sum",
+          "values": [
+            "1",
+            "2"
+          ],
+          "scale": 0
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T09:00:00.000Z",
+          "finished_at": "2026-12-08T10:00:00.114Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "result": "3",
+            "scale": 0,
+            "rounding": "HALF_EVEN"
+          },
+          "output_sha256": "b2813912ff622340a9275f14e10fbf18be41d61a19c7df1baebad5f17945777e",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "KDUCgOJIh30PQLeGqDQBU18uCLw2BBLJo-9nSAM5BCULnVKqJICTlN3szrkll23qvOr7VoN3tKeAU0IzT90vBA"
+        }
+      },
+      "expected": {
+        "decision": "REJECTED"
+      }
+    },
+    {
+      "id": "rejected-criteria-weakened",
+      "description": "Success criteria swapped for a weaker set after signing; criteria hash and task signature fail.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000014",
+          "product_id": "calc.decimal",
+          "product_version": "1.0.0",
+          "input_sha256": "da0cc0989efc46f0abf8a20ed6b4f453c5f2e60eb7cbe8c39009ae550ec4d7e7",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "result",
+                "scale",
+                "rounding"
+              ],
+              "description": "Output contains result, scale and rounding."
+            }
+          ],
+          "criteria_sha256": "024cda586796efa047c51ab62cdb46a8d08e04bdfc464740bdf70b1ff8a3f5ad",
+          "declared_at": "2026-12-08T10:00:00.117Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "sgXJCTzupAbS0SKhl2whIeIiemHVfafbWzyd9kR-edPVYRlOP30RwBGAzQqkd51ALKJIkR2TFCI3wB2i3HddAA"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "op": "sum",
+          "values": [
+            "1",
+            "2"
+          ],
+          "scale": 0
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.120Z",
+          "finished_at": "2026-12-08T10:00:00.123Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "result": "3",
+            "scale": 0,
+            "rounding": "HALF_EVEN"
+          },
+          "output_sha256": "b2813912ff622340a9275f14e10fbf18be41d61a19c7df1baebad5f17945777e",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "Le5vYH8ZLcqvJ6rtzsnkO9rz7u2jDEC-m3SSlvui3wiKaJ0hAmt4ozqA91GW4Y0P_2io6WFD8P6uTToEg8AqBg"
+        }
+      },
+      "expected": {
+        "decision": "REJECTED"
+      }
+    },
+    {
+      "id": "rejected-missing-section",
+      "description": "Required section 'uncertainty' removed.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000015",
+          "product_id": "calc.decimal",
+          "product_version": "1.0.0",
+          "input_sha256": "da0cc0989efc46f0abf8a20ed6b4f453c5f2e60eb7cbe8c39009ae550ec4d7e7",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "result",
+                "scale",
+                "rounding"
+              ],
+              "description": "Output contains result, scale and rounding."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "result",
+              "description": "An independent recomputation yields the identical result string."
+            }
+          ],
+          "criteria_sha256": "024cda586796efa047c51ab62cdb46a8d08e04bdfc464740bdf70b1ff8a3f5ad",
+          "declared_at": "2026-12-08T10:00:00.126Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "HSOrXpcz6OTcQS5fk21KleeJcD0IhbhYDssQ5p5irxNzwGVxyw8Hyz59L7RjkIFT1tRUaA0dfxpAkUfJ1wl5Ag"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "op": "sum",
+          "values": [
+            "1",
+            "2"
+          ],
+          "scale": 0
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.129Z",
+          "finished_at": "2026-12-08T10:00:00.132Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "result": "3",
+            "scale": 0,
+            "rounding": "HALF_EVEN"
+          },
+          "output_sha256": "b2813912ff622340a9275f14e10fbf18be41d61a19c7df1baebad5f17945777e",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "swDmRtxrwXRpFQr3FoUm8NzoA7j03K5DK26PybAtwWEe1surMi0eR8x0bHAcA2LEzkGsLBh7DqBTMGMD7XCJAg"
+        }
+      },
+      "expected": {
+        "decision": "REJECTED"
+      }
+    },
+    {
+      "id": "escalated-input-not-disclosed",
+      "description": "Input withheld (disclosure HASH_ONLY): signatures and hashes PASS, recomputation impossible, so Correctness is UNKNOWN.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000016",
+          "product_id": "calc.decimal",
+          "product_version": "1.0.0",
+          "input_sha256": "da0cc0989efc46f0abf8a20ed6b4f453c5f2e60eb7cbe8c39009ae550ec4d7e7",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "result",
+                "scale",
+                "rounding"
+              ],
+              "description": "Output contains result, scale and rounding."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "result",
+              "description": "An independent recomputation yields the identical result string."
+            }
+          ],
+          "criteria_sha256": "024cda586796efa047c51ab62cdb46a8d08e04bdfc464740bdf70b1ff8a3f5ad",
+          "declared_at": "2026-12-08T10:00:00.135Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "BD0y5DEf-c1yhQ0Ajy3RA8-orubC0s2eyhZeY365gXmT-VUx7N7PfIO6Z535s3k9vh9iM-c_KDuN-IAVnMsbDg"
+        },
+        "disclosure": "HASH_ONLY",
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.138Z",
+          "finished_at": "2026-12-08T10:00:00.141Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "result": "3",
+            "scale": 0,
+            "rounding": "HALF_EVEN"
+          },
+          "output_sha256": "b2813912ff622340a9275f14e10fbf18be41d61a19c7df1baebad5f17945777e",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "DrwnPNuATXexDzF70LDrl-XiK70rZfatrVsDKP3mECHEaXxtCAOa9pAPUlKXEnK8ZZRcAJ68_gYGSNx7YCX0Cw"
+        }
+      },
+      "expected": {
+        "decision": "ESCALATED"
+      }
+    },
+    {
+      "id": "rejected-revoked-key",
+      "description": "Valid signatures, but the executor key is marked revoked in the trust anchors.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "revoked",
+          "revoked_at": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000017",
+          "product_id": "calc.decimal",
+          "product_version": "1.0.0",
+          "input_sha256": "116658589fa3d7d43417155ca41c114996232150128fd5e39daed288c19d6105",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "result",
+                "scale",
+                "rounding"
+              ],
+              "description": "Output contains result, scale and rounding."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "result",
+              "description": "An independent recomputation yields the identical result string."
+            }
+          ],
+          "criteria_sha256": "024cda586796efa047c51ab62cdb46a8d08e04bdfc464740bdf70b1ff8a3f5ad",
+          "declared_at": "2026-12-08T10:00:00.144Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "05UbrtqXPRwD2mrL9A38-CRxHzyHPXMws-H__TZFFmABnoASYFIoMuBkssPYdH-GqC78AQMKHBPPAtOTPCH7Ag"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "op": "sum",
+          "values": [
+            "2",
+            "2"
+          ],
+          "scale": 0
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.147Z",
+          "finished_at": "2026-12-08T10:00:00.150Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "result": "4",
+            "scale": 0,
+            "rounding": "HALF_EVEN"
+          },
+          "output_sha256": "0ac4a937573626481ddd0e6018d0dcfe407e0ad2fd9d6f7746f3ebad773ca3ed",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "J0fE59kHCelWoPqG4PmRXZ1eio7EBIDSTWwzDzTfLNHGMLbxjJrNhujrRKfYkBaJISVMU2o7_85ghcuoMqMvAg"
+        }
+      },
+      "expected": {
+        "decision": "REJECTED"
+      }
+    },
+    {
+      "id": "accepted-retired-key-in-window",
+      "description": "Executor key retired, but the package was signed inside its validity window.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "retired",
+          "valid_from": "2026-01-01T00:00:00.000Z",
+          "valid_until": "2026-12-31T23:59:59.999Z"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000018",
+          "product_id": "calc.decimal",
+          "product_version": "1.0.0",
+          "input_sha256": "d4d9a08588d2a2aac53ee70774040f9d6532b101e1ec2cba3e5e5129c99c71f6",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "result",
+                "scale",
+                "rounding"
+              ],
+              "description": "Output contains result, scale and rounding."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "result",
+              "description": "An independent recomputation yields the identical result string."
+            }
+          ],
+          "criteria_sha256": "024cda586796efa047c51ab62cdb46a8d08e04bdfc464740bdf70b1ff8a3f5ad",
+          "declared_at": "2026-12-08T10:00:00.153Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "TEe6sXtoUxUTP-wtsmCI_DDhFTkkIkkMc21OYYexZWEdBUCo7c40ocdHQaG63yuMmR0lEqVVq_enPYYlp1xoDw"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "op": "sum",
+          "values": [
+            "3",
+            "3"
+          ],
+          "scale": 0
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.156Z",
+          "finished_at": "2026-12-08T10:00:00.159Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "result": "6",
+            "scale": 0,
+            "rounding": "HALF_EVEN"
+          },
+          "output_sha256": "683d5dbac96e6cf2a488c9a615a27b79ddbfd48ecfaea1d8016dfabde8c7f4e5",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "kGYPcOH_6OqKPBA4xw4w7gPJxv8Loosb05FlROMlxIoeXicEj8wAN3-pFt0rZ-_aoGSwDu7b5yPQxFsxWcc9Cw"
+        }
+      },
+      "expected": {
+        "decision": "ACCEPTED"
+      }
+    },
+    {
+      "id": "rejected-retired-key-after-window",
+      "description": "Executor key retired before the package was signed.",
+      "anchors": [
+        {
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "role": "orchestrator",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+          "status": "active"
+        },
+        {
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "role": "executor",
+          "alg": "Ed25519",
+          "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+          "status": "retired",
+          "valid_from": "2026-01-01T00:00:00.000Z",
+          "valid_until": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "package": {
+        "format": "AUN-EP/0.1-provisional",
+        "format_note": "Provisional adapter. Not the DBEO specification. Semantics: /evidenz. Anyone who knows the package SHA-256 can retrieve this package, input included.",
+        "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+        "task": {
+          "task_id": "task_00000000-0000-4000-8000-000000000019",
+          "product_id": "calc.decimal",
+          "product_version": "1.0.0",
+          "input_sha256": "d4d9a08588d2a2aac53ee70774040f9d6532b101e1ec2cba3e5e5129c99c71f6",
+          "success_criteria": [
+            {
+              "id": "C1",
+              "type": "required_fields",
+              "fields": [
+                "result",
+                "scale",
+                "rounding"
+              ],
+              "description": "Output contains result, scale and rounding."
+            },
+            {
+              "id": "C2",
+              "type": "recompute_equal",
+              "field": "result",
+              "description": "An independent recomputation yields the identical result string."
+            }
+          ],
+          "criteria_sha256": "024cda586796efa047c51ab62cdb46a8d08e04bdfc464740bdf70b1ff8a3f5ad",
+          "declared_at": "2026-12-08T10:00:00.162Z",
+          "authorization": {
+            "customer_ref": "cus_test_vector",
+            "billing": "trial",
+            "credits": 1
+          }
+        },
+        "task_signature": {
+          "alg": "Ed25519",
+          "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+          "sig": "8UxSj9DId3xh_m1eBrJmadQFs-uTBITip8qepBFzBZ4qWpkp9Mg3atdtHtXpkRxJ2cmZ7wJ74qXe1J8VIZH3Cg"
+        },
+        "disclosure": "FULL_INPUT",
+        "input": {
+          "op": "sum",
+          "values": [
+            "3",
+            "3"
+          ],
+          "scale": 0
+        },
+        "execution": {
+          "executor_id": "executor:MZdkt8vUBQ19MluU",
+          "started_at": "2026-12-08T10:00:00.165Z",
+          "finished_at": "2026-12-08T10:00:00.168Z",
+          "duration_us": 120,
+          "runtime": "test-vector generator",
+          "output": {
+            "result": "6",
+            "scale": 0,
+            "rounding": "HALF_EVEN"
+          },
+          "output_sha256": "683d5dbac96e6cf2a488c9a615a27b79ddbfd48ecfaea1d8016dfabde8c7f4e5",
+          "error": null,
+          "claimed_status": "SUCCESS"
+        },
+        "claims": [
+          {
+            "claim": "Task and success criteria were declared and signed before execution started.",
+            "status": "OBSERVED",
+            "by": "orchestrator"
+          },
+          {
+            "claim": "Executor ran the product code and produced the bound output.",
+            "status": "REPORTED",
+            "by": "executor"
+          },
+          {
+            "claim": "Output satisfies the declared success criteria.",
+            "status": "REPORTED",
+            "by": "executor",
+            "note": "Self-claim. Requires independent verification."
+          }
+        ],
+        "lifecycle": {
+          "AUTHORIZED": true,
+          "EXECUTED": true,
+          "VERIFIED": "PENDING",
+          "APPROVED": "PENDING"
+        },
+        "uncertainty": [
+          "Timestamps are self-asserted by the platform clock; no trusted timestamp authority (RFC 3161) is used.",
+          "Signatures prove key possession and integrity, not factual correctness.",
+          "TEST VECTOR: signed with a published test key. Never trust these keys in production."
+        ],
+        "cost": {
+          "model_tokens": 0,
+          "credits_charged": 1,
+          "infra_cost": "UNKNOWN"
+        },
+        "executor_signature": {
+          "alg": "Ed25519",
+          "key_id": "executor:MZdkt8vUBQ19MluU",
+          "sig": "J5khEkjIBGpt7wu8TiQCemHrxksCW3-SFq74uHcw6eMmp-NWlubYf3LHTE-0N5NTTZoxsYty5qsBf3TGFL8jBw"
+        }
+      },
+      "expected": {
+        "decision": "REJECTED"
+      }
+    }
+  ]
+}

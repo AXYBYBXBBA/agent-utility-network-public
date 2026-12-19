@@ -1,0 +1,22 @@
+{
+  "format": "aun-trust-anchors/0.1",
+  "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+  "note": "Pinned copy of https://agents.datenschaz.de/_api/v1/trust-anchors as of 2026-12-08. Compare both channels before you trust a key. A valid signature proves key possession and integrity, not factual correctness.",
+  "key_policy": "https://agents.datenschaz.de/spec/keys.md",
+  "anchors": [
+    {
+      "key_id": "orchestrator:rp7MMt4eJZnFvCnO",
+      "role": "orchestrator",
+      "alg": "Ed25519",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEArp7MMt4eJZnFvCnOlVfjbeVGc4IHnktZDuGIR99Wwj8=\n-----END PUBLIC KEY-----\n",
+      "status": "active"
+    },
+    {
+      "key_id": "executor:BLHYaLvNU6_s8-mY",
+      "role": "executor",
+      "alg": "Ed25519",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEABLHYaLvNU6/s8+mYc44L330FXjtlj7c8xo14IFuKC2U=\n-----END PUBLIC KEY-----\n",
+      "status": "active"
+    }
+  ]
+}

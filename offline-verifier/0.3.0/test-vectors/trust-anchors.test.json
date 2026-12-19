@@ -1,0 +1,21 @@
+{
+  "format": "aun-trust-anchors/0.1",
+  "publisher": "TEST VECTORS ONLY - not Datenschaz production keys",
+  "note": "Keys derived from published seeds. Anyone can sign with them. Never trust them outside tests.",
+  "anchors": [
+    {
+      "key_id": "orchestrator:NA6HTT0Lttdv04B_",
+      "role": "orchestrator",
+      "alg": "Ed25519",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANA6HTT0Lttdv04B/0Q3D8IIMghCSheIospDgSEfcDSw=\n-----END PUBLIC KEY-----\n",
+      "status": "active"
+    },
+    {
+      "key_id": "executor:MZdkt8vUBQ19MluU",
+      "role": "executor",
+      "alg": "Ed25519",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMZdkt8vUBQ19MluUG4Q5pUVL8I7zuzTqkxHLNPhOeMM=\n-----END PUBLIC KEY-----\n",
+      "status": "active"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "format": "AUN-OFFLINE-DISTRIBUTION/1",
+  "version": "0.3.0",
+  "license": "MIT; see verifier/LICENSE",
+  "files": [
+    {
+      "path": "verifier/LICENSE",
+      "git_blob_sha1": "10fc8b56af79cf388d259a3782d0c90d65bd4f4b"
+    },
+    {
+      "path": "verifier/js/bin/aun-verify.mjs",
+      "git_blob_sha1": "6703ebf2f047043848bb785f4c19a56650c00e16"
+    },
+    {
+      "path": "verifier/js/src/index.mjs",
+      "git_blob_sha1": "9be72f78316084e6aa910fe4c5e4f70bec3b671c"
+    },
+    {
+      "path": "verifier/js/src/provenance.mjs",
+      "git_blob_sha1": "163d318104f2c665035ecbbb1977bc9a127d9726"
+    },
+    {
+      "path": "verifier/js/src/schemaNormalize.mjs",
+      "git_blob_sha1": "9119cd852772ebe669cd3b55b04d0403e712a04e"
+    },
+    {
+      "path": "verifier/python/aun_verify/__init__.py",
+      "git_blob_sha1": "c4a6210eb97ecd1d4fdddb3ba395649d3a3cd49c"
+    },
+    {
+      "path": "verifier/python/aun_verify/__main__.py",
+      "git_blob_sha1": "e6606e8556d2e367a2100ef2d8020f4369707d3c"
+    },
+    {
+      "path": "verifier/python/aun_verify/_ed25519.py",
+      "git_blob_sha1": "a2fcbf1773aecb60e6cccf971a2c335c45bf90f3"
+    },
+    {
+      "path": "verifier/python/aun_verify/provenance.py",
+      "git_blob_sha1": "55f37beaace3cede8cfb40f826e62a879051022e"
+    },
+    {
+      "path": "verifier/python/aun_verify/schema_normalize.py",
+      "git_blob_sha1": "1628508b0984357926013356b1126c468c70f585"
+    },
+    {
+      "path": "trust-anchors.datenschaz.json",
+      "git_blob_sha1": "036780c5d35d18f478d96cddace25d9b191b5dc7"
+    },
+    {
+      "path": "test-vectors/README.md",
+      "git_blob_sha1": "3b6e29f4f207985bef7873c062f2dc0bd4a20a45"
+    },
+    {
+      "path": "test-vectors/vectors.json",
+      "git_blob_sha1": "2bbc42418a620738b079cb4cc16c8398a1466bac"
+    },
+    {
+      "path": "test-vectors/provenance-vectors.json",
+      "git_blob_sha1": "1cbc7a435a1a5b0cb1e6f466a9e26f1d784ccbb7"
+    },
+    {
+      "path": "test-vectors/schema-normalization-vectors.json",
+      "git_blob_sha1": "2964828b8a1504c3d82ce9570a4aff6ba64e8674"
+    },
+    {
+      "path": "test-vectors/trust-anchors.test.json",
+      "git_blob_sha1": "0feb6c810769d8eda80bebf27a472ec2793ece1a"
+    },
+    {
+      "path": "verifier/js/test/run-vectors.mjs",
+      "git_blob_sha1": "ac43d29040a8c6a8f643242ba12f6513e307bbb3"
+    },
+    {
+      "path": "verifier/python/tests/test_vectors.py",
+      "git_blob_sha1": "8380a25cd60e10a7f3a7aebded4730986fb5b1b7"
+    }
+  ]
+}
