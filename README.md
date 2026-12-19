@@ -24,10 +24,12 @@ AUN provides deterministic utilities, signed evidence packages and independent v
 
 Use [Trial Lab](https://agents.datenschaz.de/customer-experience?lang=en) or [MCP configuration example](examples/mcp-config.json). The trial is bounded and subject to existing limits. Refresh tools/list after connecting or changing credentials. No automatic purchase or paid execution is authorized by this repository.
 
+For a complete, explicitly invoked synthetic smoke test (Node.js 20+, no dependencies, account, key or payment), run `node examples/first-evidence.mjs` after cloning this repository. It initializes MCP, lists tools, calculates 0.30 exactly, downloads the evidence package and checks hosted verification. [Example source](examples/first-evidence.mjs). Trial quotas apply; no automatic retries. External independence remains UNKNOWN.
+
 ## Offline verification and SDK
 
-- **Offline reference verifier 0.3.0 (MIT):** [download and SHA-256 manifest](https://agents.datenschaz.de/offline-verifier.json), [instructions](https://agents.datenschaz.de/offline-verifier). The published archive contains JavaScript, Python and synthetic test vectors. Its exact bytes can be checked using [the local download checker](examples/download-verifier.py).
-- **x402 spend recorder SDK 0.1.1 (MIT):** [npm package](https://www.npmjs.com/package/x402-spend-evidence/v/0.1.1). Install deliberately; recording is not authorization to pay.
+- **Offline reference verifier 0.3.0 (MIT):** [download and SHA-256 manifest](https://agents.datenschaz.de/offline-verifier.json), [instructions](https://agents.datenschaz.de/offline-verifier). The published archive contains JavaScript, Python and synthetic test vectors; [exact public source mirror](offline-verifier/0.3.0). Its exact bytes can be checked using [the local download checker](examples/download-verifier.py).
+- **x402 spend recorder SDK 0.1.1 (MIT):** [npm package](https://www.npmjs.com/package/x402-spend-evidence/v/0.1.1). [Exact released source mirror](packages/x402-spend-evidence). Install deliberately; recording is not authorization to pay.
 - **Verification service:** [Online verifier](https://agents.datenschaz.de/verify). Signature and digest checks establish only the stated cryptographic and computational properties. They do not prove source truth, identity, delivery, authorization, regulatory compliance or acceptance.
 
 ## Versions
