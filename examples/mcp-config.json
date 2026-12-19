@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "aun": {
+      "url": "https://agents.datenschaz.de/_api/mcp?profile=trial"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "AUN-PUBLIC-REPOSITORY/1.0",
+  "repository": "https://github.com/AXYBYBXBBA/agent-utility-network-public",
+  "repository_license": "MIT",
+  "license_scope": "Only material published in this repository; hosted service and private implementation excluded.",
+  "publisher": "Datenschaz Deutschland UG (haftungsbeschränkt)",
+  "canonical_distribution": "https://agents.datenschaz.de/public-distribution.json",
+  "mcp": "https://agents.datenschaz.de/_api/mcp",
+  "trial": "https://agents.datenschaz.de/_api/mcp?profile=trial",
+  "openapi": "https://agents.datenschaz.de/openapi.json",
+  "docs": "https://agents.datenschaz.de/docs",
+  "license_notice": "https://github.com/AXYBYBXBBA/agent-utility-network-public/blob/main/LICENSING.md",
+  "offline_verifier": {
+    "version": "0.3.0",
+    "license": "MIT",
+    "manifest": "https://agents.datenschaz.de/offline-verifier.json",
+    "sha256": "cc81fad684023802405525744af1905158f4bcd8e2484ad8cae8bfb992015353"
+  },
+  "sdk": {
+    "name": "x402-spend-evidence",
+    "version": "0.1.1",
+    "license": "MIT",
+    "url": "https://www.npmjs.com/package/x402-spend-evidence/v/0.1.1"
+  },
+  "terms": "https://agents.datenschaz.de/terms"
+}
