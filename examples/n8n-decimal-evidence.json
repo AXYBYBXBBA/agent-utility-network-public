@@ -1,0 +1,62 @@
+{
+  "name": "AUN – synthetic decimal evidence (manual trial)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "82ca82d9-b46f-4fa2-9087-cc63d1b3c738",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://agents.datenschaz.de/_api/v1/calc-decimal",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-AUN-Test",
+              "value": "1"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"input\":{\"op\":\"sum\",\"values\":[\"0.1\",\"0.2\"],\"scale\":2}}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "ec100874-2528-4ea6-acc8-b58a1cc79ca8",
+      "name": "Calculate synthetic amount",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Calculate synthetic amount",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

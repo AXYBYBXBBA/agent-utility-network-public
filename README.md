@@ -26,6 +26,13 @@ Use [Trial Lab](https://agents.datenschaz.de/customer-experience?lang=en) or [MC
 
 For a complete, explicitly invoked synthetic smoke test (Node.js 20+, no dependencies, account, key or payment), run `node examples/first-evidence.mjs` after cloning this repository. It initializes MCP, lists tools, calculates 0.30 exactly, downloads the evidence package and checks hosted verification. [Example source](examples/first-evidence.mjs). Trial quotas apply; no automatic retries. External independence remains UNKNOWN.
 
+## Reproducible evaluation and workflows
+
+- [Evidence & Integration Benchmark](BENCHMARK.md): live synthetic results, explicit escalation and offline test vectors. Reproduce rather than trust a rating.
+- [Apify task configurations](apify/task-plans.json) for four business outcomes; publisher preflight checked, actual task publication separate.
+- [Manual n8n workflow candidate](examples/n8n-decimal-evidence.json): free synthetic exact amount calculation, inactive by default. Import acceptance not yet tested.
+- [Business outcomes](https://agents.datenschaz.de/services?lang=en) and [existing marketplace purchase routes](https://agents.datenschaz.de/partners#marketplace-purchase). Existing prices and authorization apply.
+
 ## Offline verification and SDK
 
 - **Offline reference verifier 0.3.0 (MIT):** [download and SHA-256 manifest](https://agents.datenschaz.de/offline-verifier.json), [instructions](https://agents.datenschaz.de/offline-verifier). The published archive contains JavaScript, Python and synthetic test vectors; [exact public source mirror](offline-verifier/0.3.0). Its exact bytes can be checked using [the local download checker](examples/download-verifier.py).

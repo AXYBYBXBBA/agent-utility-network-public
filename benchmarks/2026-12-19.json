@@ -1,0 +1,93 @@
+{
+  "schema": "AUN-INTEGRATION-BENCHMARK/1.0",
+  "date": "2026-12-19",
+  "status": "PUBLISHER_RUN_SYNTHETIC",
+  "runtime": "1.2.11",
+  "environment": "Floot execution VM, public endpoints; X-AUN-Test: 1",
+  "offline": {
+    "artifact_version": "0.3.0",
+    "archive_sha256": "cc81fad684023802405525744af1905158f4bcd8e2484ad8cae8bfb992015353",
+    "javascript": {
+      "package_vectors_passed": 26,
+      "canonicalisation_vectors_passed": 6,
+      "exit_code": 0
+    },
+    "python": {
+      "package_vectors_passed": 26,
+      "canonicalisation_and_rfc8032_vectors": "PASS",
+      "exit_code": 0
+    },
+    "scope": "Published ZIP, unpacked and executed locally on the provider VM; test keys only."
+  },
+  "live": {
+    "input_source": "https://agents.datenschaz.de/trial-examples.json",
+    "profile": "https://agents.datenschaz.de/_api/mcp?profile=trial",
+    "calls": [
+      {
+        "tool": "calc_decimal",
+        "output": {
+          "result": "1.30",
+          "rounding": "HALF_EVEN"
+        },
+        "http": 200,
+        "credits_charged": 0,
+        "package_sha256": "23d3e3481f2a04ea30cfd28180bfae0389b51cf8178836980e902910989616d3",
+        "decision": "ACCEPTED",
+        "correctness": "PASS",
+        "digest_match": true,
+        "independence": "UNKNOWN"
+      },
+      {
+        "tool": "hash_sha256_verify",
+        "output": {
+          "match": true,
+          "byte_length": 5
+        },
+        "http": 200,
+        "credits_charged": 0,
+        "package_sha256": "df117425712dcb2a7e7aa5ce4b7dd37aeb2a9c1e5421aede6f0166048797b645",
+        "decision": "ACCEPTED",
+        "correctness": "PASS",
+        "digest_match": true,
+        "independence": "UNKNOWN"
+      },
+      {
+        "tool": "json_schema_validate",
+        "output": {
+          "valid": false,
+          "completeness": "COMPLETE"
+        },
+        "http": 200,
+        "credits_charged": 0,
+        "package_sha256": "d70ce2c2fad6c74c9ed0ed9093cbc9d7cab05d3e07c53ffd6711e23264ebf3cb",
+        "decision": "ESCALATED",
+        "correctness": "UNKNOWN",
+        "digest_match": true,
+        "independence": "UNKNOWN"
+      },
+      {
+        "tool": "claim_source_check",
+        "output": {
+          "statuses": [
+            "QUOTE_FOUND",
+            "QUOTE_NOT_FOUND",
+            "NO_SOURCE"
+          ]
+        },
+        "http": 200,
+        "credits_charged": 0,
+        "package_sha256": "34192a003db9535525daf2b9af02f55da99465659600b138c7f544c8a076c364",
+        "decision": "ACCEPTED",
+        "correctness": "PASS",
+        "digest_match": true,
+        "independence": "UNKNOWN"
+      }
+    ]
+  },
+  "limitations": [
+    "Publisher-run test, not independent certification or an external customer.",
+    "Package digests identify historical test outputs; packages and access URLs are not published by this record. Re-running creates new evidence.",
+    "No paid settlement, independent buyer, delivery, latency SLA, factual truth or legal compliance claim.",
+    "Existing trial quotas apply; ESCALATED and REJECTED can be correct expected results."
+  ]
+}

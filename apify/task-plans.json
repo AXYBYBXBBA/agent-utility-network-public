@@ -1,0 +1,163 @@
+{
+  "format": "AUN-APIFY-TASK-PLANS/0.1",
+  "actor": "datenschaz/agent-utility-network",
+  "actor_id": "vbQgcBVhqIaIAcz8b",
+  "actor_url": "https://apify.com/datenschaz/agent-utility-network",
+  "observed_build": "0.0.95",
+  "status": "PLANNED_NOT_PUBLISHED",
+  "data": "SYNTHETIC",
+  "automatic_run": false,
+  "automatic_purchase": false,
+  "notes": "Four existing Actor tools only. Review each task in Apify Console; verify price, permissions, dataset view and sample run separately before publication. No confidential or personal input. No API credentials in saved tasks.",
+  "tasks": [
+    {
+      "name": "exact-decimal-reconciliation",
+      "title": "Reconcile decimal amounts without rounding drift",
+      "description": "Recompute a synthetic sum with exact decimal arithmetic and half-even rounding.",
+      "input": {
+        "tool": "calc_decimal",
+        "input": {
+          "op": "sum",
+          "values": [
+            "0.1",
+            "0.2",
+            "1.005"
+          ],
+          "scale": 2
+        }
+      },
+      "publicConfig": {
+        "seoTitle": "Reconcile decimal amounts without rounding drift",
+        "seoDescription": "Recompute a synthetic sum with exact decimal arithmetic and half-even rounding.",
+        "inputSchemaFields": [
+          "tool",
+          "input"
+        ],
+        "datasetView": "overview"
+      },
+      "expected": {
+        "result": "1.30"
+      },
+      "limitations": "Synthetic example; signed result does not establish factual truth or legal acceptance."
+    },
+    {
+      "name": "verify-file-sha256",
+      "title": "Verify a file digest with signed evidence",
+      "description": "Compare the SHA-256 digest of synthetic bytes with an expected digest.",
+      "input": {
+        "tool": "hash_sha256_verify",
+        "input": {
+          "content": "hello",
+          "encoding": "utf8",
+          "expected_sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+        }
+      },
+      "publicConfig": {
+        "seoTitle": "Verify a file digest with signed evidence",
+        "seoDescription": "Compare the SHA-256 digest of synthetic bytes with an expected digest.",
+        "inputSchemaFields": [
+          "tool",
+          "input"
+        ],
+        "datasetView": "overview"
+      },
+      "expected": {
+        "match": true
+      },
+      "limitations": "Synthetic example; signed result does not establish factual truth or legal acceptance."
+    },
+    {
+      "name": "check-ai-citations",
+      "title": "Check AI citations against supplied source text",
+      "description": "Check whether a supplied quotation occurs in a named synthetic source; not a truth check.",
+      "input": {
+        "tool": "claim_source_check",
+        "input": {
+          "sources": [
+            {
+              "id": "doc1",
+              "text": "The invoice total is 1,250.00 EUR, due on 15 January 2027."
+            }
+          ],
+          "claims": [
+            {
+              "id": "c1",
+              "claim": "The invoice is due in January 2027.",
+              "source_id": "doc1",
+              "quote": "due on 15 January 2027"
+            },
+            {
+              "id": "c2",
+              "claim": "The invoice total is 1,500 EUR.",
+              "source_id": "doc1",
+              "quote": "total is 1,500.00 EUR"
+            },
+            {
+              "id": "c3",
+              "claim": "The customer pays on time."
+            }
+          ]
+        }
+      },
+      "publicConfig": {
+        "seoTitle": "Check AI citations against supplied source text",
+        "seoDescription": "Check whether a supplied quotation occurs in a named synthetic source; not a truth check.",
+        "inputSchemaFields": [
+          "tool",
+          "input"
+        ],
+        "datasetView": "overview"
+      },
+      "expected": {
+        "statuses": [
+          "QUOTE_FOUND",
+          "QUOTE_NOT_FOUND",
+          "NO_SOURCE"
+        ]
+      },
+      "limitations": "Synthetic example; signed result does not establish factual truth or legal acceptance."
+    },
+    {
+      "name": "validate-agent-json",
+      "title": "Validate structured AI output against JSON Schema",
+      "description": "Check an example against the supported schema subset and retain missing or unsupported checks.",
+      "input": {
+        "tool": "json_schema_validate",
+        "input": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "a"
+            ]
+          },
+          "instance": {}
+        }
+      },
+      "publicConfig": {
+        "seoTitle": "Validate structured AI output against JSON Schema",
+        "seoDescription": "Check an example against the supported schema subset and retain missing or unsupported checks.",
+        "inputSchemaFields": [
+          "tool",
+          "input"
+        ],
+        "datasetView": "overview"
+      },
+      "expected": {
+        "valid": false,
+        "completeness": "COMPLETE"
+      },
+      "limitations": "Correctness of schema validation is not independently recomputable by the current verifier; ESCALATED can be the correct technical decision."
+    }
+  ],
+  "checked_on": "2026-12-19",
+  "preflight": {
+    "actor_public": true,
+    "actor_listed": true,
+    "build_status": "SUCCEEDED",
+    "input_fields_checked": true,
+    "dataset_view": "overview",
+    "task_configs_matching_schema": 4,
+    "authenticated_task_state": "UNKNOWN",
+    "actor_runs_not_performed": true
+  }
+}
