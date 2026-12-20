@@ -1,7 +1,7 @@
 {
-  "version": "0.1.1",
-  "source": "https://registry.npmjs.org/x402-spend-evidence/-/x402-spend-evidence-0.1.1.tgz",
-  "integrity": "sha512-EcnodmJK4VFd5Q9tBaQHk6/d4BO8PEK4BoLX1/gn4yY5Lux0SVBdIPKCaAGDvCq+FtOl8jJkMueY34XjLfLyWQ==",
+  "version": "0.1.2",
+  "source": "https://registry.npmjs.org/x402-spend-evidence/-/x402-spend-evidence-0.1.2.tgz",
+  "integrity": "sha512-ThRpuT4cZwVVl0RsyzEeZwEOIIIeMKnoqwI159e1WrG/++C60mVTJ3NZEGqPUfRDlS1C4Z2TlU6CH9MaGJGV4g==",
   "files": [
     {
       "path": "packages/x402-spend-evidence/LICENSE",
@@ -13,12 +13,13 @@
     },
     {
       "path": "packages/x402-spend-evidence/package.json",
-      "sha256": "265e9f78570d07832948b0c4c4f8944c6510655b35a58a73cd3c46332dadf4b8"
+      "sha256": "bc0980ec59970360099fc451b631545bfd811bad0acd7734999151c81bc662cd"
     },
     {
       "path": "packages/x402-spend-evidence/README.md",
       "sha256": "06bdae3640c7e0ac1b05eb84ce6dcd3d47900204b81b0e06fd4b3ba20db7abec"
     }
   ],
-  "note": "Exact npm release; original package.json kept unchanged. Not a new npm publication."
+  "publisher": "GitHub Actions trusted publishing (OIDC) from this repository, workflow .github/workflows/publish-x402-spend-evidence.yml, with npm provenance",
+  "note": "Files in this repository are byte-identical to the npm 0.1.2 tarball. 0.1.2 differs from 0.1.1 only in package.json (version, repository URL now points to this public repository); code unchanged."
 }
