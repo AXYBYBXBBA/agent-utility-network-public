@@ -1,6 +1,6 @@
 {
   "name": "x402-spend-evidence",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Records supported x402 settlements and available quote evidence for signed AUN reconciliation; explicit ambiguity and optional local recovery journal.",
   "type": "module",
   "main": "./src/index.js",
@@ -35,7 +35,7 @@
   "homepage": "https://agents.datenschaz.de",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AXYBYBXBBA/agent-utility-network.git",
+    "url": "git+https://github.com/AXYBYBXBBA/agent-utility-network-public.git",
     "directory": "packages/x402-spend-evidence"
   },
   "author": "Datenschaz Deutschland UG (haftungsbeschränkt) <deutschland@datenschaz.de>",
