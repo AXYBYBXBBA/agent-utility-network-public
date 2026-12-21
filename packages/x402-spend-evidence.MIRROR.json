@@ -1,7 +1,7 @@
 {
-  "version": "0.1.2",
-  "source": "https://registry.npmjs.org/x402-spend-evidence/-/x402-spend-evidence-0.1.2.tgz",
-  "integrity": "sha512-ThRpuT4cZwVVl0RsyzEeZwEOIIIeMKnoqwI159e1WrG/++C60mVTJ3NZEGqPUfRDlS1C4Z2TlU6CH9MaGJGV4g==",
+  "version": "0.1.3",
+  "source": "https://registry.npmjs.org/x402-spend-evidence/-/x402-spend-evidence-0.1.3.tgz",
+  "integrity": "sha512-5RfIOD+OsjsGGEXRfjfQDwQc99Hk4UekR2MdCPic1n+8gWnEGZTsXRiS1poXyjGhY6BvTUqpSVLK6doZaC//iQ==",
   "files": [
     {
       "path": "packages/x402-spend-evidence/LICENSE",
@@ -13,13 +13,13 @@
     },
     {
       "path": "packages/x402-spend-evidence/package.json",
-      "sha256": "bc0980ec59970360099fc451b631545bfd811bad0acd7734999151c81bc662cd"
+      "sha256": "afacc34ba34f6b446324d8a60f919131182ff9b770663912a7c17e103ded9a23"
     },
     {
       "path": "packages/x402-spend-evidence/README.md",
-      "sha256": "06bdae3640c7e0ac1b05eb84ce6dcd3d47900204b81b0e06fd4b3ba20db7abec"
+      "sha256": "cc76da47ffa149427450e98e843c3c0021c102c9681e7dd334d687446dd0cd74"
     }
   ],
   "publisher": "GitHub Actions trusted publishing (OIDC) from this repository, workflow .github/workflows/publish-x402-spend-evidence.yml, with npm provenance",
-  "note": "Files in this repository are byte-identical to the npm 0.1.2 tarball. 0.1.2 differs from 0.1.1 only in package.json (version, repository URL now points to this public repository); code unchanged."
+  "note": "Files in this repository are byte-identical to the npm 0.1.3 tarball. 0.1.3 differs from 0.1.2 only in package.json (version) and README.md (install line without pinned version); code unchanged since 0.1.1."
 }
