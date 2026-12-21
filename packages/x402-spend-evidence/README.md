@@ -15,7 +15,7 @@ Compatibility depends on supported settlement headers and an explicitly captured
 ## Install
 
 ```bash
-npm install x402-spend-evidence@0.1.1
+npm install x402-spend-evidence
 ```
 
 Node >= 18, no dependencies.
