@@ -1,6 +1,6 @@
 {
   "name": "x402-spend-evidence",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Records supported x402 settlements and available quote evidence for signed AUN reconciliation; explicit ambiguity and optional local recovery journal.",
   "type": "module",
   "main": "./src/index.js",
