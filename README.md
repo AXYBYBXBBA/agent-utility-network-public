@@ -33,15 +33,22 @@ For a complete, explicitly invoked synthetic smoke test (Node.js 20+, no depende
 - [Manual n8n workflow candidate](examples/n8n-decimal-evidence.json): free synthetic exact amount calculation, inactive by default. Import acceptance not yet tested.
 - [Business outcomes](https://agents.datenschaz.de/services?lang=en) and [existing marketplace purchase routes](https://agents.datenschaz.de/partners#marketplace-purchase). Existing prices and authorization apply.
 
+## Payment assurance and recurring checks
+
+- [Payment Assurance](https://agents.datenschaz.de/payment-assurance.json): native USDC on Base, Polygon or Arbitrum, 1–25 payments per call. At least two of three RPC endpoints must agree, no contradictory receipt, and confirmation-depth policy. Upstream independence and finality are not established. Existing tariff: 3 base credits + 2 per payment, or 0.01 USDC per payment via x402. Free input preflight; execution requires authorization.
+- [30-day B2B Payment Pilot](https://agents.datenschaz.de/payment-pilot): EUR 149 net including 25,000 credits, setup session and support under pilot terms. No automatic purchase.
+- [Continuous Payment Assurance](https://agents.datenschaz.de/continuous-assurance.json): customer-operated developer-preview runner with finite budget and deadline; no hosted scheduler or subscription.
+- The existing Spend Evidence service is separate (single RPC, up to 50 references). Full offline recomputation of the new Payment Assurance product has not yet been accepted. Paid customer end-to-end acceptance remains open.
+
 ## Offline verification and SDK
 
 - **Offline reference verifier 0.3.0 (MIT):** [download and SHA-256 manifest](https://agents.datenschaz.de/offline-verifier.json), [instructions](https://agents.datenschaz.de/offline-verifier). The published archive contains JavaScript, Python and synthetic test vectors; [exact public source mirror](offline-verifier/0.3.0). Its exact bytes can be checked using [the local download checker](examples/download-verifier.py).
-- **x402 spend recorder SDK 0.1.1 (MIT):** [npm package](https://www.npmjs.com/package/x402-spend-evidence/v/0.1.1). [Exact released source mirror](packages/x402-spend-evidence). Install deliberately; recording is not authorization to pay.
+- **x402 spend recorder SDK 0.1.3 (MIT):** [npm package](https://www.npmjs.com/package/x402-spend-evidence/v/0.1.3). [Exact released source mirror](packages/x402-spend-evidence). Install deliberately; recording is not authorization to pay.
 - **Verification service:** [Online verifier](https://agents.datenschaz.de/verify). Signature and digest checks establish only the stated cryptographic and computational properties. They do not prove source truth, identity, delivery, authorization, regulatory compliance or acceptance.
 
 ## Versions
 
-The hosted service contract (1.2.11), registry descriptor, offline verifier (0.3.0) and SDK (0.1.1) are independently versioned. Always use [live release metadata](https://agents.datenschaz.de/_api/v1/changelog) and [public distribution metadata](https://agents.datenschaz.de/public-distribution.json), not an assumed version match.
+The hosted service contract (1.2.13), registry descriptor (1.2.13), offline verifier (0.3.0) and SDK (0.1.3) are independently versioned. Always use [live release metadata](https://agents.datenschaz.de/_api/v1/changelog) and [public distribution metadata](https://agents.datenschaz.de/public-distribution.json), not an assumed version match.
 
 ## Licensing and security
 
