@@ -2,6 +2,11 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+[![x402-list reported monitoring](https://agents.datenschaz.de/_api/v1/x402-list-badge)](https://x402-list.com/services/datenschaz-agent-utility-network)
+
+External monitoring: [reported status and measured coverage (JSON)](https://agents.datenschaz.de/_api/v1/x402-list-status). Data: x402-list.com (CC BY 4.0). Payment readiness is not proof of delivery, customer demand or certification.
+
+
 AUN provides deterministic utilities, signed evidence packages and independent verification for authorized business and agent workflows.
 
 **This is the public integration repository, not the hosted service implementation.** It contains public documentation, examples and references to explicitly released artifacts. The private development repository, unpublished DBEO/EOM research, signing secrets, customer data and production configuration are not included or licensed here.
@@ -25,6 +30,8 @@ AUN provides deterministic utilities, signed evidence packages and independent v
 Use [Trial Lab](https://agents.datenschaz.de/customer-experience?lang=en) or [MCP configuration example](examples/mcp-config.json). The trial is bounded and subject to existing limits. Refresh tools/list after connecting or changing credentials. No automatic purchase or paid execution is authorized by this repository.
 
 For a complete, explicitly invoked synthetic smoke test (Node.js 20+, no dependencies, account, key or payment), run `node examples/first-evidence.mjs` after cloning this repository. It initializes MCP, lists tools, calculates 0.30 exactly, downloads the evidence package and checks hosted verification. [Example source](examples/first-evidence.mjs). Trial quotas apply; no automatic retries. External independence remains UNKNOWN.
+
+Run `python3 examples/x402-integration-check.py` for an explicitly invoked, non-paying contract/preflight smoke test of all nine x402 services. [Live input contracts](https://agents.datenschaz.de/_api/v1/x402-input-contracts) · [International invoice arithmetic examples](https://agents.datenschaz.de/x402-international-invoice.json). No execution, wallet or payment required; external independent acceptance remains open.
 
 ## Reproducible evaluation and workflows
 
