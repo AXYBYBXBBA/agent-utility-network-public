@@ -42,7 +42,9 @@ The new discovery references are first-party publisher descriptions, not indepen
 | [Evidence Gap Exchange](https://internet-of-evidence.floot.app/evidence-gap-exchange) | Compare evidence needs, local evaluation paths and published services |
 | [AUN](https://agents.datenschaz.de) | Operational evidence utilities, supported signed outputs and business reports |
 
-Machine-readable ecosystem revision 1.3: [ecosystem.json](https://internet-of-evidence.floot.app/ecosystem.json) · [Capability Network](https://internet-of-evidence.floot.app/capability-network.json) · [Tool discovery](https://internet-of-evidence.floot.app/tool-discovery.json).
+Machine-readable ecosystem revision 1.5: [ecosystem.json](https://internet-of-evidence.floot.app/ecosystem.json) · [Capability Network 0.3](https://internet-of-evidence.floot.app/capability-network.json) · [Tool discovery](https://internet-of-evidence.floot.app/tool-discovery.json).
+
+[Datenschaz Workspace 0.2](https://internet-of-evidence.floot.app/workspace) ([descriptor](https://internet-of-evidence.floot.app/workspace.json)): free rule-based planning, local JSON export, and [external directory snapshot](https://internet-of-evidence.floot.app/x402-directory-snapshot.json) (reported point-in-time observations, x402-list.com CC BY 4.0, no partner endorsement). [Recurring evidence planning](https://internet-of-evidence.floot.app/recurring-evidence.json) links to existing developer-preview runners; not a new subscription, executable manifest, hosted scheduler, or automatic purchase.
 
 Start with the task and required evidence, select a permitted free or paid path, confirm the live input contract and price, explicitly authorize any paid execution, and verify the resulting evidence. These links do not establish shared sign-on, automatic orchestration, independent recommendations or verified delivery quality. Only currently enabled offers in the [live shop catalog](https://agents.datenschaz.de/_api/shop/catalog) are orderable.
 
