@@ -50,7 +50,9 @@ Start with the task and required evidence, select a permitted free or paid path,
 
 ## Buy an existing evidence outcome or integrate recurring checks
 
-[Choose a concrete evidence service](https://internet-of-evidence.floot.app/solutions) · [machine-readable buyer routes](https://internet-of-evidence.floot.app/buyer-routes.json).
+[Choose a concrete evidence service](https://internet-of-evidence.floot.app/solutions) · [machine-readable buyer routes 0.2](https://internet-of-evidence.floot.app/buyer-routes.json).
+
+Direct customer entry points: [USDC reconciliation](https://internet-of-evidence.floot.app/solutions?offer=payment&lang=en) · [invoice arithmetic](https://internet-of-evidence.floot.app/solutions?offer=invoice&lang=en) · [AI citation check](https://internet-of-evidence.floot.app/solutions?offer=citation&lang=en) · [scoped Quick Check](https://internet-of-evidence.floot.app/solutions?offer=quick-check&lang=en). URL parameters select the offer and language only, not purchase authorization or data eligibility.
 
 - Agent USDC payment reconciliation: [Payment Assurance](https://agents.datenschaz.de/payment-assurance.json) (Base, Polygon, Arbitrum) and [optional integration pilot](https://agents.datenschaz.de/payment-pilot).
 - Invoice arithmetic, AI citation checks, document integrity, evidence tables and scoped evidence Quick Checks: [current German B2B shop catalog](https://agents.datenschaz.de/_api/shop/catalog).
