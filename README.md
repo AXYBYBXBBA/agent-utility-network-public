@@ -42,7 +42,7 @@ The new discovery references are first-party publisher descriptions, not indepen
 | [Evidence Gap Exchange](https://internet-of-evidence.floot.app/evidence-gap-exchange) | Compare evidence needs, local evaluation paths and published services |
 | [AUN](https://agents.datenschaz.de) | Operational evidence utilities, supported signed outputs and business reports |
 
-Machine-readable ecosystem revision 1.7: [ecosystem.json](https://internet-of-evidence.floot.app/ecosystem.json) · [Capability Network 0.3](https://internet-of-evidence.floot.app/capability-network.json) · [Tool discovery](https://internet-of-evidence.floot.app/tool-discovery.json).
+Machine-readable ecosystem revision 1.9: [ecosystem.json](https://internet-of-evidence.floot.app/ecosystem.json) · [Capability Network 0.3](https://internet-of-evidence.floot.app/capability-network.json) · [Tool discovery](https://internet-of-evidence.floot.app/tool-discovery.json).
 
 [Datenschaz Workspace 0.2](https://internet-of-evidence.floot.app/workspace) ([descriptor](https://internet-of-evidence.floot.app/workspace.json)): free rule-based planning, local JSON export, and [external directory snapshot](https://internet-of-evidence.floot.app/x402-directory-snapshot.json) (reported point-in-time observations, x402-list.com CC BY 4.0, no partner endorsement). [Recurring evidence planning](https://internet-of-evidence.floot.app/recurring-evidence.json) links to existing developer-preview runners; not a new subscription, executable manifest, hosted scheduler, or automatic purchase.
 
@@ -63,7 +63,7 @@ No automatic purchase. Public/synthetic nonpersonal and nonconfidential inputs o
 
 ## Integrate AUN evidence into your platform
 
-[Evidence Network integration program](https://internet-of-evidence.floot.app/integrations) · [technical evaluation and attribution guide](INTEGRATION-PROGRAM.md) · [machine-readable program](https://internet-of-evidence.floot.app/integration-program.json). Open evaluation only; no confirmed joint integration or endorsement implied.
+[Evidence Network integration program](https://internet-of-evidence.floot.app/integrations) · [technical evaluation and attribution guide](INTEGRATION-PROGRAM.md) · [machine-readable program](https://internet-of-evidence.floot.app/integration-program.json). Open evaluation only; no confirmed joint integration or endorsement implied. [Local pilot economics and measurement plan](https://internet-of-evidence.floot.app/integrations#value) · [measurement template](https://internet-of-evidence.floot.app/pilot-measurement-template.json) · [read-only discovery consistency check](examples/check-discovery.mjs).
 
 ## Start with a synthetic, nonconfidential task
 
