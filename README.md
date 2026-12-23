@@ -19,11 +19,18 @@ AUN provides deterministic utilities, signed evidence packages and independent v
 | Bounded keyless MCP trial | https://agents.datenschaz.de/_api/mcp?profile=trial |
 | REST / OpenAPI | [OpenAPI](https://agents.datenschaz.de/openapi.json) |
 | Agent discovery | [agent-entry.json](https://agents.datenschaz.de/agent-entry.json) |
+| AI Catalog / ARD | [AI Catalog](https://agents.datenschaz.de/.well-known/ai-catalog.json) · [ARD](https://agents.datenschaz.de/.well-known/ard.json) |
+| Agent Skills | [Skills index](https://agents.datenschaz.de/.well-known/agent-skills/index.json) |
+| Capability referrals | [AUN referrals](https://agents.datenschaz.de/capability-referrals.json) · [Internet of Evidence comparison paths](https://internet-of-evidence.floot.app/capability-network.json) |
+| Business results | [Outcome catalog](https://agents.datenschaz.de/_api/v1/business-results) · [Live Evidence Shop catalog](https://agents.datenschaz.de/_api/shop/catalog) |
+| Official MCP registry | [Canonical registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/de.datenschaz.agents%2Fagent-utility-network/versions/latest) · [MCPTry](https://mcptry.com/servers/de.datenschaz.agents/agent-utility-network) |
 | API documentation | [Docs](https://agents.datenschaz.de/docs) |
 | Integration guide | [Integrations](https://agents.datenschaz.de/integrations.md) |
 | Public distribution metadata | [public-distribution.json](https://agents.datenschaz.de/public-distribution.json) |
 | x402 payment routes | [Marketplace catalog](https://agents.datenschaz.de/x402-marketplace.json) |
 | Pricing and commercial terms | [Pricing](https://agents.datenschaz.de/pricing) · [Terms](https://agents.datenschaz.de/terms) |
+
+The new discovery references are first-party publisher descriptions, not independent endorsements. Consult live prices, data restrictions and verification limits before any authorized execution. Combined higher-value reports are not yet listed for sale.
 
 ## Start with a synthetic, nonconfidential task
 
