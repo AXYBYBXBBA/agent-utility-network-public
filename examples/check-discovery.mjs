@@ -24,7 +24,7 @@ check("ioe_program_links",["ecosystem","workspace","discovery","network","progra
 check("ioe_update_links",["ecosystem","workspace","discovery","network"],(e,w,d,n)=>[e.discovery_updates,w.links.discovery_updates,d.discovery_updates,n.discovery.discoveryUpdates].every(x=>x===urls.updates));
 check("ioe_brand_asset",["program","asset"],(p,s)=>p.neutral_link.asset_sha256===records.asset.sha256&&p.neutral_link.brand_logo_sha256===hash(Buffer.from(s.match(/href="data:image\/png;base64,([^"]+)"/)[1],"base64"))&&!/<image[^>]*href="https?:/.test(s));
 check("shop_prices_and_eligibility",["buyers","shop"],(b,s)=>b.offers.length===s.offers.filter(x=>x.sales_enabled).length&&b.offers.every(x=>s.offers.some(y=>y.id===x.id&&y.net_cents===x.net_cents&&y.sales_enabled))&&s.business_only===true&&JSON.stringify(s.live_countries)==='["DE"]');
-check("runtime_metadata_versions",["card","openapi","feed"],(c,o,f)=>typeof c.version==="string"&&c.version===o.info.version&&c.version===f.server_version);
+check("runtime_metadata_versions",["card","openapi","feed"],(c,o,f)=>typeof c.serverInfo?.version==="string"&&c.serverInfo.version===o.info.version&&c.serverInfo.version===f.server_version);
 check("registry_descriptor_revision",["server","registry"],(s,r)=>s.name===r.server?.name&&s.version===r.server?.version);
 check("distribution_version_scopes",["distribution","openapi","verifier"],(d,o,v)=>d.version_scopes.openapi.version===o.info.version&&d.version_scopes.offline_verifier.version===v.version);
 check("ai_ard_identical",["ai","ard"],()=>records.ai.sha256===records.ard.sha256);
