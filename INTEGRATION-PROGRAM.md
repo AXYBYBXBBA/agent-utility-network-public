@@ -1,4 +1,4 @@
-# Datenschaz Evidence Network — integration program 0.1
+# Datenschaz Evidence Network — integration program 0.3
 
 Open evaluation for directories, payment platforms, agent access-control providers and workflow platforms. No existing partnership, endorsement, certification or resale terms are implied.
 
@@ -29,6 +29,12 @@ Neutral link (navigation, not a seal or verification result):
 ## Technical comparison: ARR-1
 
 Public [ARR-1 draft 1.1](https://github.com/x402receipts/x402receipts/blob/main/spec/arr-1/ARR-1.md), source blob 49b3b03a8276ebcf7fcacc0fc1d1161cc0c1b3f3, CC0. Publisher-run comparison on 23 December 2026 reproduced its published canonical fingerprint, first RFC 9162 leaf and two-leaf root; changing the sample amount changed the fingerprint. No live receipt, anchor, supplier signature or completeness verification was performed. ARR-1's wallet-period completeness and independently read anchors are explicit comparison requirements, not claims of AUN equivalence. A proposed exchange would preserve both original formats and bind distinct references; no automatic conversion or ARR-1 conformance claim.
+
+## Measure economic value before expanding
+
+[Local pilot economics](https://internet-of-evidence.floot.app/integrations#value) calculates illustrative before/after labor cost, operating cost, setup cost, payback and optional incremental partner contribution separately. All assumptions remain SYNTHETIC; no measured savings or agreed commercial terms are asserted.
+
+Use the [blank measurement template](https://internet-of-evidence.floot.app/pilot-measurement-template.json) to record comparable workloads, attempted/completed/accepted/unresolved cases, total operator time including exception handling, cost basis and evidence references. Customer acceptance and publication approval remain separate. No automatic purchase or execution.
 
 ## Commercial path
 
