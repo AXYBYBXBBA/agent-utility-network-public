@@ -42,11 +42,22 @@ The new discovery references are first-party publisher descriptions, not indepen
 | [Evidence Gap Exchange](https://internet-of-evidence.floot.app/evidence-gap-exchange) | Compare evidence needs, local evaluation paths and published services |
 | [AUN](https://agents.datenschaz.de) | Operational evidence utilities, supported signed outputs and business reports |
 
-Machine-readable ecosystem revision 1.5: [ecosystem.json](https://internet-of-evidence.floot.app/ecosystem.json) · [Capability Network 0.3](https://internet-of-evidence.floot.app/capability-network.json) · [Tool discovery](https://internet-of-evidence.floot.app/tool-discovery.json).
+Machine-readable ecosystem revision 1.6: [ecosystem.json](https://internet-of-evidence.floot.app/ecosystem.json) · [Capability Network 0.3](https://internet-of-evidence.floot.app/capability-network.json) · [Tool discovery](https://internet-of-evidence.floot.app/tool-discovery.json).
 
 [Datenschaz Workspace 0.2](https://internet-of-evidence.floot.app/workspace) ([descriptor](https://internet-of-evidence.floot.app/workspace.json)): free rule-based planning, local JSON export, and [external directory snapshot](https://internet-of-evidence.floot.app/x402-directory-snapshot.json) (reported point-in-time observations, x402-list.com CC BY 4.0, no partner endorsement). [Recurring evidence planning](https://internet-of-evidence.floot.app/recurring-evidence.json) links to existing developer-preview runners; not a new subscription, executable manifest, hosted scheduler, or automatic purchase.
 
 Start with the task and required evidence, select a permitted free or paid path, confirm the live input contract and price, explicitly authorize any paid execution, and verify the resulting evidence. These links do not establish shared sign-on, automatic orchestration, independent recommendations or verified delivery quality. Only currently enabled offers in the [live shop catalog](https://agents.datenschaz.de/_api/shop/catalog) are orderable.
+
+## Buy an existing evidence outcome or integrate recurring checks
+
+[Choose a concrete evidence service](https://internet-of-evidence.floot.app/solutions) · [machine-readable buyer routes](https://internet-of-evidence.floot.app/buyer-routes.json).
+
+- Agent USDC payment reconciliation: [Payment Assurance](https://agents.datenschaz.de/payment-assurance.json) (Base, Polygon, Arbitrum) and [optional integration pilot](https://agents.datenschaz.de/payment-pilot).
+- Invoice arithmetic, AI citation checks, document integrity, evidence tables and scoped evidence Quick Checks: [current German B2B shop catalog](https://agents.datenschaz.de/_api/shop/catalog).
+- Fixed-scope x402 options: POST `/_api/x402/spend-evidence-single` (0.002 USDC per single payment reference) and POST `/_api/x402/evidence-table-single` (0.30 USDC per single claim). Read the current quote and input contract before payment: [x402 marketplace contract](https://agents.datenschaz.de/x402-marketplace.json).
+- [Free independent verification tools](https://agents.datenschaz.de/offline-verifier) for supported criteria; no claim of identity, finality, delivery or governance approval from settlement alone.
+
+No automatic purchase. Public/synthetic nonpersonal and nonconfidential inputs only for the public cloud. The provider's live catalog determines price and eligibility; combined reports are not yet separately orderable.
 
 ## Start with a synthetic, nonconfidential task
 
