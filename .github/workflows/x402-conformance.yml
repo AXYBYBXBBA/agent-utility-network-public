@@ -5,6 +5,7 @@ on:
     - cron: '23 6 * * *'
   push:
     paths:
+      - 'examples/check-marketplace-status.mjs'
       - 'examples/x402-conformance-check.mjs'
       - 'examples/x402-integration-check.py'
       - '.github/workflows/x402-conformance.yml'
@@ -23,3 +24,5 @@ jobs:
       - run: python3 --version
       - run: node examples/x402-conformance-check.mjs
       - run: python3 examples/x402-integration-check.py
+
+      - run: node examples/check-marketplace-status.mjs
