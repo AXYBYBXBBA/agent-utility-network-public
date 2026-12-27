@@ -1,0 +1,25 @@
+name: Unpaid x402 conformance
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * *'
+  push:
+    paths:
+      - 'examples/x402-conformance-check.mjs'
+      - 'examples/x402-integration-check.py'
+      - '.github/workflows/x402-conformance.yml'
+permissions:
+  contents: read
+concurrency:
+  group: unpaid-x402-conformance
+  cancel-in-progress: false
+jobs:
+  public-contract-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --version
+      - run: python3 --version
+      - run: node examples/x402-conformance-check.mjs
+      - run: python3 examples/x402-integration-check.py
