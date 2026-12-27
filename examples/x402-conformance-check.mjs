@@ -1,0 +1,39 @@
+// Node 20+; free read-only/unpaid HTTP conformance check. Never sign, settle, or execute a paid job.
+// Save as x402-conformance-check.mjs; run: node x402-conformance-check.mjs
+// Checks current nonpayable discovery policy; --strict-empty-402 additionally diagnoses generic crawler compatibility (not a release requirement).
+import {createHash} from "node:crypto";
+const ROOT="https://agents.datenschaz.de";
+const EXPECTED={"calc-decimal":"2000","hash-verify":"2000","claim-check":"10000","json-validate":"20000","invoice-check":"50000","payment-receipt":"10000","spend-evidence":"2000","payment-assurance":"10000","evidence-table":"450000","spend-evidence-single":"2000","evidence-table-single":"300000"};
+const ASSETS={"eip155:8453":"0x833589fcd6edb6e08f4c7c32d4f71b54bda02913","eip155:137":"0x3c499c542cef5e3811e1192ce70d8cc03d5c3359","eip155:42161":"0xaf88d065e77c8cc2239327c5edb3a432268e5831"};
+const PAYTO="0x8c328538f94591f5b1d04be656b1e2b8ce1967b2";
+const req=async(url,init={})=>fetch(url,{...init,cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000)});
+const baseline=!process.argv.includes("--strict-empty-402");
+const same=(a,b)=>{const s=x=>x===null||typeof x!=="object"?JSON.stringify(x):Array.isArray(x)?"["+x.map(s).join(",")+"]":"{"+Object.keys(x).sort().map(k=>JSON.stringify(k)+":"+s(x[k])).join(",")+"}";return s(a)===s(b)};
+const index=await req(ROOT+"/_api/v1/x402-input-contracts");
+if(!index.ok)throw Error("INPUT_CONTRACTS_HTTP_"+index.status);
+const {services}=await index.json();
+if(!Array.isArray(services)||services.length!==11)throw Error("ROUTE_COVERAGE");
+const ids=services.map(s=>s.path?.split("/").pop());
+if(new Set(ids).size!==11||ids.some(id=>!Object.hasOwn(EXPECTED,id)))throw Error("ROUTE_INVENTORY_DRIFT");
+let results=[];
+for(const s of services){
+ const id=s.path.split("/").pop(), url=ROOT+"/_api/x402/"+id;
+ if(s.path!=="/_api/x402/"+id||s.unpaid_probe?.url!==url||s.unpaid_probe.method!=="POST"||!s.unpaid_probe.body?.input||!same(s.unpaid_probe.body.buyer,{company:"Example GmbH",country:"DE"}))throw Error("PROBE_CONTRACT_DRIFT_"+id);
+ const post=body=>req(url,{method:"POST",headers:{"Content-Type":"application/json","X-AUN-Test":"1"},...(body===undefined?{}:{body})});
+ const read=async r=>{const h=r.headers.get("payment-required");let q=null;try{q=h?JSON.parse(Buffer.from(h,"base64").toString("utf8")):null}catch{};return {status:r.status,headerBytes:h?.length??0,challenge:q,paymentResponse:r.headers.has("payment-response")||r.headers.has("x-payment-response"),body:await r.json().catch(()=>null)}};
+ const a=await read(await post()), b=await read(await post("{}")), c=await read(await post(JSON.stringify(s.unpaid_probe.body))), d=await read(await post(JSON.stringify({input:null,buyer:s.unpaid_probe.body.buyer})));
+ const q=c.challenge, input=q?.extensions?.bazaar?.info?.input;
+ const terms=q?.accepts, expected=EXPECTED[id];
+ const exact=Array.isArray(terms)&&terms.length===3&&new Set(terms.map(x=>x.network)).size===3&&terms.every(x=>x.scheme==="exact"&&x.amount===expected&&Object.hasOwn(ASSETS,x.network)&&String(x.asset).toLowerCase()===ASSETS[x.network]&&String(x.payTo).toLowerCase()===PAYTO);
+ const sampleOk=c.status===402&&q?.x402Version===2&&q.resource?.url===url&&exact&&input?.type==="http"&&input?.method==="POST"&&input?.bodyType==="json"&&same(input.body,s.unpaid_probe.body)&&!c.paymentResponse&&c.body?.aun?.state==="QUOTE_READY"&&c.body?.aun?.executed===false&&c.body?.aun?.settlement_attempted===false;
+ const invalidOk=[400,422].includes(d.status)&&!d.headerBytes&&!d.paymentResponse;
+ const unsignedDiscoveryOk=[a,b].every(x=>baseline?x.status===400&&!x.headerBytes&&!x.paymentResponse:x.status===402&&x.challenge?.x402Version===2&&x.challenge.resource?.url===url&&same(x.challenge.extensions?.bazaar?.info?.input?.body,s.unpaid_probe.body)&&!x.paymentResponse);
+ const recoveryOk=[a,b].every(x=>same(x.body?.unpaid_probe,s.unpaid_probe)&&x.body?.aun?.payment_ready===false&&x.body?.aun?.executed===false&&x.body?.aun?.settlement_attempted===false);
+ const headerOk=c.headerBytes<=8000;
+ const descriptionChars=[...String(q?.resource?.description??"")].length;
+ const row={id,empty:a.status,emptyObject:b.status,example:c.status,invalid:d.status,sampleOk,invalidOk,unsignedDiscoveryOk,recoveryOk,headerBytes:c.headerBytes,headerOk,descriptionChars,descriptionTargetOk:descriptionChars<=500,quoteSha256:q?createHash("sha256").update(JSON.stringify(q)).digest("hex"):null};
+ results.push(row);console.log(JSON.stringify(row));
+}
+const summary={mode:baseline?"CURRENT_BASELINE":"STRICT_CATALOG",checked:results.length,samplePass:results.filter(x=>x.sampleOk).length,invalidPass:results.filter(x=>x.invalidOk).length,emptyDiscoveryPass:results.filter(x=>x.unsignedDiscoveryOk).length,recoveryPass:results.filter(x=>x.recoveryOk).length,headerTargetPass:results.filter(x=>x.headerOk).length,descriptionTargetPass:results.filter(x=>x.descriptionTargetOk).length};
+console.log(JSON.stringify(summary));
+if(results.some(x=>!x.sampleOk||!x.invalidOk||!x.unsignedDiscoveryOk||(baseline&&!x.recoveryOk)||!x.headerOk||!x.descriptionTargetOk))process.exitCode=1;
