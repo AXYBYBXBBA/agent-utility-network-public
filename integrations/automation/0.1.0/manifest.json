@@ -1,0 +1,82 @@
+{
+  "format": "AUN-AUTOMATION-ADAPTERS/0.1",
+  "state": "FIRST_PARTY_HTTP_EXAMPLES_NATIVE_REVIEW_PENDING",
+  "manual_only": true,
+  "automatic_purchase": false,
+  "automatic_execution": false,
+  "fixed_examples_synthetic_only": true,
+  "reusable_candidates": {"state":"NATIVE_BUILD_AND_RUNTIME_REVIEW_PENDING","authorized_public_input_only":true,"operations":["hash","evidence","manifest","preflight"],"n8n_node":"https://agents.datenschaz.de/aun-n8n-node-0.1.0.ts.txt","zapier_mappable":"https://agents.datenschaz.de/aun-zapier-mappable-0.1.0.cjs.txt","make_mappable":"https://agents.datenschaz.de/aun-make-mappable-0.1.0.json","client":"https://agents.datenschaz.de/aun-automation-client-0.1.0.cjs.txt"},
+  "examples": [
+    {
+      "id": "hash",
+      "name": "Check matching hash",
+      "path": "/_api/mcp-verify",
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "check_sha256",
+          "arguments": {
+            "text": "hello",
+            "expected_sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+            "public_or_synthetic": true
+          }
+        }
+      }
+    },
+    {
+      "id": "invoice",
+      "name": "Prepare invoice check",
+      "path": "/_api/v1/capability-preflight",
+      "body": {
+        "capability_id": "invoice-check",
+        "contract_sha256": "fc65114dad683298c27bed2fc791eb083c8c94eac2676dbc0b238e3978b5aebe",
+        "input": {
+          "invoice_ref": "RE-2026-0042",
+          "currency": "EUR",
+          "lines": [
+            {
+              "id": "1",
+              "description": "Consulting hour",
+              "quantity": "3",
+              "unit_price": "120.00",
+              "line_total": "360.00"
+            },
+            {
+              "id": "2",
+              "description": "Travel flat rate",
+              "quantity": "1",
+              "unit_price": "49.90",
+              "line_total": "49.90"
+            }
+          ],
+          "vat_rate": "0.19",
+          "net_total": "409.90",
+          "vat_total": "77.88",
+          "gross_total": "487.78"
+        },
+        "buyer": {
+          "company": "Example GmbH",
+          "country": "DE"
+        }
+      }
+    }
+  ],
+  "files": {
+    "n8n_hash": "https://agents.datenschaz.de/aun-n8n-public-verification-0.2.0.json",
+    "n8n_invoice": "https://agents.datenschaz.de/aun-n8n-invoice-preflight-0.1.0.json",
+    "zapier_actions": "https://agents.datenschaz.de/aun-zapier-actions-0.1.0.cjs.txt",
+    "make_blocks": "https://agents.datenschaz.de/aun-make-actions-0.1.0.json"
+  },
+  "commercial": {
+    "account": "https://agents.datenschaz.de/konto",
+    "catalog": "https://agents.datenschaz.de/_api/v1/capability-contracts",
+    "preflight": "https://agents.datenschaz.de/_api/v1/capability-preflight",
+    "quote_catalog": "https://agents.datenschaz.de/x402-marketplace.json",
+    "purchase_guide": "https://agents.datenschaz.de/x402-purchase-guide.json",
+    "requires_operator_authorization": true,
+    "live_payment_tested": false
+  },
+  "note": "All examples are synthetic; preflight is not invoice checking or settlement. Use a fresh descriptor for real authorized business input; do not silently substitute sample data."
+}
