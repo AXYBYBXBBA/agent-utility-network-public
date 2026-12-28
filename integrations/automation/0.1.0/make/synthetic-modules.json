@@ -1,0 +1,97 @@
+{
+  "format": "AUN-MAKE-DEVELOPER-BLOCKS/0.1",
+  "native_import": false,
+  "description": "Paste communication blocks into separate custom app action modules; not a scenario blueprint or published Make app.",
+  "modules": [
+    {
+      "name": "hash",
+      "label": "Check matching hash (synthetic)",
+      "mappableParameters": [],
+      "communication": {
+        "url": "https://agents.datenschaz.de/_api/mcp-verify",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "X-AUN-Test": "1",
+          "MCP-Protocol-Version": "2025-11-25"
+        },
+        "type": "json",
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "tools/call",
+          "params": {
+            "name": "check_sha256",
+            "arguments": {
+              "text": "hello",
+              "expected_sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+              "public_or_synthetic": true
+            }
+          }
+        },
+        "response": {
+          "valid": {
+            "condition": "{{!body.error && body.result.isError == false && body.result.structuredContent.scope == 'INTEGRITY_ONLY' && body.result.structuredContent.match == true && body.result.structuredContent.sha256 == '2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824' && body.result.structuredContent.signed_result == false && body.result.structuredContent.correctness == 'NOT_EVALUATED' && body.result.structuredContent.governance == 'NOT_EVALUATED'}}",
+            "message": "AUN check not confirmed. Stop; no payment or execution authorized."
+          },
+          "output": "{{body.result.structuredContent}}"
+        }
+      }
+    },
+    {
+      "name": "invoice",
+      "label": "Prepare invoice check (synthetic)",
+      "mappableParameters": [],
+      "communication": {
+        "url": "https://agents.datenschaz.de/_api/v1/capability-preflight",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "X-AUN-Test": "1"
+        },
+        "type": "json",
+        "body": {
+          "capability_id": "invoice-check",
+          "contract_sha256": "fc65114dad683298c27bed2fc791eb083c8c94eac2676dbc0b238e3978b5aebe",
+          "input": {
+            "invoice_ref": "RE-2026-0042",
+            "currency": "EUR",
+            "lines": [
+              {
+                "id": "1",
+                "description": "Consulting hour",
+                "quantity": "3",
+                "unit_price": "120.00",
+                "line_total": "360.00"
+              },
+              {
+                "id": "2",
+                "description": "Travel flat rate",
+                "quantity": "1",
+                "unit_price": "49.90",
+                "line_total": "49.90"
+              }
+            ],
+            "vat_rate": "0.19",
+            "net_total": "409.90",
+            "vat_total": "77.88",
+            "gross_total": "487.78"
+          },
+          "buyer": {
+            "company": "Example GmbH",
+            "country": "DE"
+          }
+        },
+        "response": {
+          "valid": {
+            "condition": "{{body.valid == true && body.state == 'PREFLIGHT_VALID' && body.executed == false && body.stored == false && body.authorizes_payment == false && body.credits_charged == 0 && body.automatic_retry == false && body.contract_sha256 == 'fc65114dad683298c27bed2fc791eb083c8c94eac2676dbc0b238e3978b5aebe' && body.quote_endpoint == 'https://agents.datenschaz.de/_api/x402/invoice-check'}}",
+            "message": "AUN check not confirmed. Stop; no payment or execution authorized."
+          },
+          "output": "{{body}}"
+        }
+      }
+    }
+  ]
+}
