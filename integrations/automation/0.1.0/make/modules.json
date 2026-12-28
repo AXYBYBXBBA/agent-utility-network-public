@@ -1,0 +1,222 @@
+{
+  "format": "AUN-MAKE-MAPPABLE-MODULES/0.1",
+  "native_import": false,
+  "state": "DEVELOPER_BLOCKS_NATIVE_RUNTIME_NOT_TESTED",
+  "note": "Require explicit authorization. A false match or FAIL is a legitimate result, not a successful verification. Add a downstream filter; never route a false condition to execution. IML and skip semantics must be checked in private runtime.",
+  "modules": [
+    {
+      "name": "hash",
+      "label": "Check hash",
+      "mappableParameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "label": "Exact public text",
+          "required": true
+        },
+        {
+          "name": "expected_sha256",
+          "type": "text",
+          "label": "Expected SHA-256",
+          "required": true
+        },
+        {
+          "name": "public_or_synthetic",
+          "label": "I authorize public/synthetic non-personal, non-confidential data transmission",
+          "type": "boolean",
+          "required": true,
+          "default": false
+        }
+      ],
+      "communication": {
+        "method": "POST",
+        "type": "json",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "MCP-Protocol-Version": "2025-11-25"
+        },
+        "url": "https://agents.datenschaz.de/_api/mcp-verify",
+        "condition": "{{parameters.public_or_synthetic == true}}",
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "tools/call",
+          "params": {
+            "name": "check_sha256",
+            "arguments": {
+              "text": "{{parameters.text}}",
+              "expected_sha256": "{{parameters.expected_sha256}}",
+              "public_or_synthetic": "{{parameters.public_or_synthetic}}"
+            }
+          }
+        },
+        "response": {
+          "valid": {
+            "condition": "{{!body.error && body.jsonrpc == '2.0' && body.id == 1 && body.result.isError == false && body.result.structuredContent.scope == 'INTEGRITY_ONLY' && body.result.structuredContent.signed_result == false && body.result.structuredContent.correctness == 'NOT_EVALUATED' && body.result.structuredContent.governance == 'NOT_EVALUATED'}}",
+            "message": "AUN result not confirmed; stop."
+          },
+          "output": "{{body.result.structuredContent}}"
+        }
+      }
+    },
+    {
+      "name": "evidence",
+      "label": "Check evidence",
+      "mappableParameters": [
+        {
+          "name": "package",
+          "type": "json",
+          "label": "Public evidence package",
+          "required": true
+        },
+        {
+          "name": "public_or_synthetic",
+          "label": "I authorize public/synthetic non-personal, non-confidential data transmission",
+          "type": "boolean",
+          "required": true,
+          "default": false
+        }
+      ],
+      "communication": {
+        "method": "POST",
+        "type": "json",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "MCP-Protocol-Version": "2025-11-25"
+        },
+        "url": "https://agents.datenschaz.de/_api/mcp-verify",
+        "condition": "{{parameters.public_or_synthetic == true}}",
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "tools/call",
+          "params": {
+            "name": "check_evidence_integrity",
+            "arguments": {
+              "package": "{{parameters.package}}",
+              "public_or_synthetic": "{{parameters.public_or_synthetic}}"
+            }
+          }
+        },
+        "response": {
+          "valid": {
+            "condition": "{{!body.error && body.jsonrpc == '2.0' && body.id == 1 && body.result.isError == false && body.result.structuredContent.scope == 'INTEGRITY_ONLY' && body.result.structuredContent.signed_result == false && body.result.structuredContent.correctness == 'NOT_EVALUATED' && body.result.structuredContent.governance == 'NOT_EVALUATED'}}",
+            "message": "AUN result not confirmed; stop."
+          },
+          "output": "{{body.result.structuredContent}}"
+        }
+      }
+    },
+    {
+      "name": "manifest",
+      "label": "Check manifest",
+      "mappableParameters": [
+        {
+          "name": "manifest",
+          "type": "json",
+          "label": "Public case manifest",
+          "required": true
+        },
+        {
+          "name": "public_or_synthetic",
+          "label": "I authorize public/synthetic non-personal, non-confidential data transmission",
+          "type": "boolean",
+          "required": true,
+          "default": false
+        }
+      ],
+      "communication": {
+        "method": "POST",
+        "type": "json",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "MCP-Protocol-Version": "2025-11-25"
+        },
+        "url": "https://agents.datenschaz.de/_api/mcp-verify",
+        "condition": "{{parameters.public_or_synthetic == true}}",
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "tools/call",
+          "params": {
+            "name": "check_case_manifest",
+            "arguments": {
+              "manifest": "{{parameters.manifest}}",
+              "public_or_synthetic": "{{parameters.public_or_synthetic}}"
+            }
+          }
+        },
+        "response": {
+          "valid": {
+            "condition": "{{!body.error && body.jsonrpc == '2.0' && body.id == 1 && body.result.isError == false && body.result.structuredContent.scope == 'INTEGRITY_ONLY' && body.result.structuredContent.signed_result == false && body.result.structuredContent.correctness == 'NOT_EVALUATED' && body.result.structuredContent.governance == 'NOT_EVALUATED'}}",
+            "message": "AUN result not confirmed; stop."
+          },
+          "output": "{{body.result.structuredContent}}"
+        }
+      }
+    },
+    {
+      "name": "preflight",
+      "label": "Prepare Paid Service (No Charge)",
+      "mappableParameters": [
+        {
+          "name": "capability_id",
+          "type": "text",
+          "label": "Capability ID",
+          "required": true
+        },
+        {
+          "name": "contract_sha256",
+          "type": "text",
+          "label": "Reviewed current contract SHA-256",
+          "required": true
+        },
+        {
+          "name": "input",
+          "type": "json",
+          "label": "Authorized public input",
+          "required": true
+        },
+        {
+          "name": "buyer",
+          "type": "json",
+          "label": "Authorized business buyer",
+          "required": true
+        },
+        {
+          "name": "public_or_synthetic",
+          "label": "I authorize public/synthetic non-personal, non-confidential data transmission",
+          "type": "boolean",
+          "required": true,
+          "default": false
+        }
+      ],
+      "communication": {
+        "url": "https://agents.datenschaz.de/_api/v1/capability-preflight",
+        "method": "POST",
+        "type": "json",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        "condition": "{{parameters.public_or_synthetic == true}}",
+        "body": {
+          "capability_id": "{{parameters.capability_id}}",
+          "contract_sha256": "{{parameters.contract_sha256}}",
+          "input": "{{parameters.input}}",
+          "buyer": "{{parameters.buyer}}"
+        },
+        "response": {
+          "valid": {
+            "condition": "{{body.valid == true && body.state == 'PREFLIGHT_VALID' && body.capability_id == parameters.capability_id && body.contract_sha256 == parameters.contract_sha256 && body.quote_endpoint == 'https://agents.datenschaz.de/_api/x402/' + parameters.capability_id && body.executed == false && body.stored == false && body.authorizes_payment == false && body.credits_charged == 0 && body.automatic_retry == false}}",
+            "message": "Preflight not confirmed; no subsequent action authorized."
+          },
+          "output": "{{body}}"
+        }
+      }
+    }
+  ]
+}
