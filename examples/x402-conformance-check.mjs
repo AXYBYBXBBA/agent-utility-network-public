@@ -3,7 +3,7 @@
 // Default requires credentialless discovery 402. --legacy-empty-400 checks the historical policy. Never authorize payment using either discovery example.
 import {createHash} from "node:crypto";
 const ROOT="https://agents.datenschaz.de";
-const EXPECTED={"calc-decimal":"2000","hash-verify":"2000","claim-check":"10000","json-validate":"20000","invoice-check":"50000","payment-receipt":"10000","spend-evidence":"2000","payment-assurance":"10000","evidence-table":"450000","spend-evidence-single":"2000","evidence-table-single":"300000"};
+const EXPECTED={"calc-decimal":"10000","hash-verify":"10000","claim-check":"10000","json-validate":"20000","invoice-check":"50000","payment-receipt":"10000","spend-evidence":"10000","payment-assurance":"10000","evidence-table":"450000","spend-evidence-single":"10000","evidence-table-single":"300000"};
 const ASSETS={"eip155:8453":"0x833589fcd6edb6e08f4c7c32d4f71b54bda02913","eip155:137":"0x3c499c542cef5e3811e1192ce70d8cc03d5c3359","eip155:42161":"0xaf88d065e77c8cc2239327c5edb3a432268e5831"};
 const PAYTO="0x8c328538f94591f5b1d04be656b1e2b8ce1967b2";
 const req=async(url,init={})=>fetch(url,{...init,cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000)});
