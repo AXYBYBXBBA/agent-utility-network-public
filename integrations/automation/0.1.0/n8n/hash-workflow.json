@@ -1,0 +1,97 @@
+{
+  "name": "Datenschaz AUN — Check matching hash (synthetic)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b3f05d04-bc7d-46c9-98d9-84d4d4330020",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://agents.datenschaz.de/_api/mcp-verify",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            },
+            {
+              "name": "X-AUN-Test",
+              "value": "1"
+            },
+            {
+              "name": "MCP-Protocol-Version",
+              "value": "2025-11-25"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"check_sha256\",\"arguments\":{\"text\":\"hello\",\"expected_sha256\":\"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\",\"public_or_synthetic\":true}}}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "14e7a5aa-2671-4197-9e82-c2ef047501a0",
+      "name": "Check matching hash",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "function checked(kind,j){if(kind===\"invoice\"){if(j?.valid!==true||j.state!==\"PREFLIGHT_VALID\"||j.executed!==false||j.stored!==false||j.credits_charged!==0||j.authorizes_payment!==false||j.automatic_retry!==false||j.capability_id!==\"invoice-check\"||j.contract_sha256!==\"fc65114dad683298c27bed2fc791eb083c8c94eac2676dbc0b238e3978b5aebe\"||j.quote_endpoint!==\"https://agents.datenschaz.de/_api/x402/invoice-check\")throw Error(\"Preflight not confirmed; stop.\");return {state:\"PREFLIGHT_VALID\",capability_id:j.capability_id,contract_sha256:j.contract_sha256,quote_endpoint:j.quote_endpoint,executed:false,authorizes_payment:false,credits_charged:0,automatic_retry:false,operator_action:\"Review actual input, unpaid quote and authorization; no payment was made.\"};}const d=j?.result?.structuredContent;if(j?.jsonrpc!==\"2.0\"||j.id!==1||j.error||j.result?.isError!==false||d?.scope!==\"INTEGRITY_ONLY\"||d.signed_result!==false||d.correctness!==\"NOT_EVALUATED\"||d.governance!==\"NOT_EVALUATED\"||d.match!==true||d.sha256!==\"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\")throw Error(\"Expected synthetic hash match not confirmed; stop.\");return {state:\"EXPECTED_SYNTHETIC_MATCH\",match:true,sha256:d.sha256,signed_result:false,correctness:d.correctness,governance:d.governance};}\nreturn $input.all().map(item=>({json:checked(\"hash\",item.json)}));"
+      },
+      "id": "24e7a5aa-2671-4197-9e82-c2ef047501a0",
+      "name": "Check response and stop on error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Check matching hash",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check matching hash": {
+      "main": [
+        [
+          {
+            "node": "Check response and stop on error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  }
+}
