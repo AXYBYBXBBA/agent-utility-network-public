@@ -25,7 +25,9 @@ for(const s of services){
  const q=c.challenge, input=q?.extensions?.bazaar?.info?.input;
  const terms=q?.accepts, expected=EXPECTED[id];
  const exact=Array.isArray(terms)&&terms.length===3&&new Set(terms.map(x=>x.network)).size===3&&terms.every(x=>x.scheme==="exact"&&x.amount===expected&&Object.hasOwn(ASSETS,x.network)&&String(x.asset).toLowerCase()===ASSETS[x.network]&&String(x.payTo).toLowerCase()===PAYTO);
- const sampleOk=c.status===402&&q?.x402Version===2&&q.resource?.url===url&&exact&&input?.type==="http"&&input?.method==="POST"&&input?.bodyType==="json"&&same(input.body,s.unpaid_probe.body)&&!c.paymentResponse&&c.body?.aun?.state==="QUOTE_READY"&&c.body?.aun?.executed===false&&c.body?.aun?.settlement_attempted===false;
+ const sampleOk=c.status===402&&q?.x402Version===2&&q.resource?.url===url&&exact&&input?.type==="http"&&input?.method==="POST"&&input?.bodyType==="json"&&same(input.body,s.unpaid_probe.body)&&!c.paymentResponse&&c.body?.aun?.state==="DISCOVERY_ONLY"&&c.body?.aun?.buyer_scope==="PUBLISHED_EXAMPLE"&&c.body?.aun?.payment_ready===false&&c.body?.aun?.fresh_quote_required===true&&c.body?.aun?.executed===false&&c.body?.aun?.settlement_attempted===false;
+ const actual=await read(await post(JSON.stringify({input:s.unpaid_probe.body.input,buyer:{company:"Synthetic QA GmbH",country:"DE"}})));
+ const actualOk=actual.status===402&&actual.body?.aun?.state==="QUOTE_READY"&&actual.body?.aun?.buyer_scope==="SELF_DECLARED"&&actual.body?.aun?.payment_ready===true&&actual.body?.aun?.authorizes_payment===false&&actual.body?.aun?.automatic_purchase===false&&actual.body?.aun?.automatic_retry===false&&actual.body?.aun?.executed===false&&actual.body?.aun?.settlement_attempted===false&&same(actual.challenge?.accepts,terms)&&!actual.paymentResponse;
  const invalidOk=[400,422].includes(d.status)&&!d.headerBytes&&!d.paymentResponse;
  const unsignedDiscoveryOk=[a,b].every(x=>baseline?x.status===400&&!x.headerBytes&&!x.paymentResponse:x.status===402&&x.headerBytes<=8000&&x.challenge?.x402Version===2&&x.challenge.resource?.url===url&&same(x.challenge.accepts,q?.accepts)&&same(x.challenge.extensions?.bazaar,q?.extensions?.bazaar)&&same(x.challenge.extensions?.bazaar?.info?.input?.body,s.unpaid_probe.body)&&x.body?.aun?.state==="DISCOVERY_ONLY"&&x.body?.aun?.authorizes_payment===false&&x.body?.aun?.fresh_quote_required===true&&!x.paymentResponse);
  const recoveryOk=[a,b].every(x=>same(x.body?.unpaid_probe,s.unpaid_probe)&&x.body?.aun?.payment_ready===false&&x.body?.aun?.executed===false&&x.body?.aun?.settlement_attempted===false);
@@ -38,12 +40,12 @@ for(const s of services){
  const genericOk=generic.every(x=>x.pass);
  const headerOk=c.headerBytes<=8000;
  const descriptionChars=[...String(q?.resource?.description??"")].length;
- const row={id,empty:a.status,emptyObject:b.status,example:c.status,invalid:d.status,sampleOk,invalidOk,unsignedDiscoveryOk,recoveryOk,genericOk,generic,headerBytes:c.headerBytes,headerOk,descriptionChars,descriptionTargetOk:descriptionChars<=500,quoteSha256:q?createHash("sha256").update(JSON.stringify(q)).digest("hex"):null};
+ const row={id,empty:a.status,emptyObject:b.status,example:c.status,invalid:d.status,sampleOk,actualOk,invalidOk,unsignedDiscoveryOk,recoveryOk,genericOk,generic,headerBytes:c.headerBytes,headerOk,descriptionChars,descriptionTargetOk:descriptionChars<=500,quoteSha256:q?createHash("sha256").update(JSON.stringify(q)).digest("hex"):null};
  results.push(row);console.log(JSON.stringify(row));
 }
-const summary={mode:baseline?"LEGACY_400":"INITIAL_DISCOVERY_402",checked:results.length,samplePass:results.filter(x=>x.sampleOk).length,invalidPass:results.filter(x=>x.invalidOk).length,emptyDiscoveryPass:results.filter(x=>x.unsignedDiscoveryOk).length,recoveryPass:results.filter(x=>x.recoveryOk).length,headerTargetPass:results.filter(x=>x.headerOk).length,descriptionTargetPass:results.filter(x=>x.descriptionTargetOk).length,genericMediaPass:baseline?null:results.filter(x=>x.genericOk).length};
+const summary={mode:baseline?"LEGACY_400":"INITIAL_DISCOVERY_402",checked:results.length,samplePass:results.filter(x=>x.sampleOk).length,actualPass:results.filter(x=>x.actualOk).length,invalidPass:results.filter(x=>x.invalidOk).length,emptyDiscoveryPass:results.filter(x=>x.unsignedDiscoveryOk).length,recoveryPass:results.filter(x=>x.recoveryOk).length,headerTargetPass:results.filter(x=>x.headerOk).length,descriptionTargetPass:results.filter(x=>x.descriptionTargetOk).length,genericMediaPass:baseline?null:results.filter(x=>x.genericOk).length};
 console.log(JSON.stringify(summary));
-if(results.some(x=>!x.sampleOk||!x.invalidOk||!x.unsignedDiscoveryOk||!x.recoveryOk||!x.headerOk||!x.descriptionTargetOk||!x.genericOk))process.exitCode=1;
+if(results.some(x=>!x.sampleOk||!x.actualOk||!x.invalidOk||!x.unsignedDiscoveryOk||!x.recoveryOk||!x.headerOk||!x.descriptionTargetOk||!x.genericOk))process.exitCode=1;
 
 if(!baseline){
  const rpc=async(path)=>{const r=await req(ROOT+path,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json, text/event-stream","X-AUN-Test":"1"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/list",params:{}})});return {r,j:await r.json()}};
