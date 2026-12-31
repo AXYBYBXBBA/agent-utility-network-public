@@ -32,6 +32,18 @@ AUN provides deterministic utilities, signed evidence packages and independent v
 
 The new discovery references are first-party publisher descriptions, not independent endorsements. Consult live prices, data restrictions and verification limits before any authorized execution. Combined higher-value reports are not yet listed for sale.
 
+## Find an evidence service by task
+
+- **[Invoice Guard](https://agents.datenschaz.de/invoice-guard)** — structured invoice arithmetic before dispatch; not issuer or tax-law verification.
+- **[Agent Payment Audit](https://agents.datenschaz.de/agent-payment-audit)** — reconcile supported public USDC transfers against expected recipient and amount; not proof of delivery.
+- **[AI Evidence Guard](https://agents.datenschaz.de/ai-evidence-guard)** — compare literal quotations with supplied public excerpts; not proof of truth.
+
+[Canonical task directory (JSON)](https://agents.datenschaz.de/guard-products.json) · [Internet of Evidence task referrals](https://internet-of-evidence.floot.app/use-cases.json) · [Workflow templates](https://agents.datenschaz.de/aun-commercial-workflows-0.1.0.json) · [Typed API catalog linkset](https://agents.datenschaz.de/_api/v1/api-catalog).
+
+These are entry points to existing services, not new tariffs. The live catalog, eligibility, actual quote and explicit authorization govern. The workflow templates are inactive synthetic preflight candidates; native platform acceptance remains open. Use the local verifier for supported checks. No automatic purchase or retry.
+
+For cross-platform referral evaluation, the published [registration contract](https://agents.datenschaz.de/x402-partner-registration.json) and [readback contract](https://agents.datenschaz.de/x402-partner-readback.json) describe a narrowly scoped, owner-enrolled unpaid calc-decimal pilot. Publication is not partner acceptance, paid settlement, a commission entitlement or a general interoperability claim.
+
 ## Datenschaz ecosystem — choose the right entry point
 
 | Entry point | Scope |
@@ -42,9 +54,9 @@ The new discovery references are first-party publisher descriptions, not indepen
 | [Evidence Gap Exchange](https://internet-of-evidence.floot.app/evidence-gap-exchange) | Compare evidence needs, local evaluation paths and published services |
 | [AUN](https://agents.datenschaz.de) | Operational evidence utilities, supported signed outputs and business reports |
 
-Machine-readable ecosystem revision 1.9: [ecosystem.json](https://internet-of-evidence.floot.app/ecosystem.json) · [Capability Network 0.3](https://internet-of-evidence.floot.app/capability-network.json) · [Tool discovery](https://internet-of-evidence.floot.app/tool-discovery.json).
+Machine-readable ecosystem (current revision at source): [ecosystem.json](https://internet-of-evidence.floot.app/ecosystem.json) · [Capability Network 0.3](https://internet-of-evidence.floot.app/capability-network.json) · [Tool discovery](https://internet-of-evidence.floot.app/tool-discovery.json).
 
-[Datenschaz Workspace 0.2](https://internet-of-evidence.floot.app/workspace) ([descriptor](https://internet-of-evidence.floot.app/workspace.json)): free rule-based planning, local JSON export, and [external directory snapshot](https://internet-of-evidence.floot.app/x402-directory-snapshot.json) (reported point-in-time observations, x402-list.com CC BY 4.0, no partner endorsement). [Recurring evidence planning](https://internet-of-evidence.floot.app/recurring-evidence.json) links to existing developer-preview runners; not a new subscription, executable manifest, hosted scheduler, or automatic purchase.
+[Datenschaz Workspace 0.3](https://internet-of-evidence.floot.app/workspace) ([descriptor](https://internet-of-evidence.floot.app/workspace.json)): free rule-based planning, local JSON export, browser-only synthetic organization simulation, and [external directory snapshot](https://internet-of-evidence.floot.app/x402-directory-snapshot.json) (reported point-in-time observations, x402-list.com CC BY 4.0, no partner endorsement). [Recurring evidence planning](https://internet-of-evidence.floot.app/recurring-evidence.json) links to existing developer-preview runners; not a new subscription, executable manifest, hosted scheduler, or automatic purchase.
 
 Start with the task and required evidence, select a permitted free or paid path, confirm the live input contract and price, explicitly authorize any paid execution, and verify the resulting evidence. These links do not establish shared sign-on, automatic orchestration, independent recommendations or verified delivery quality. Only currently enabled offers in the [live shop catalog](https://agents.datenschaz.de/_api/shop/catalog) are orderable.
 
@@ -71,7 +83,7 @@ Use [Trial Lab](https://agents.datenschaz.de/customer-experience?lang=en) or [MC
 
 For a complete, explicitly invoked synthetic smoke test (Node.js 20+, no dependencies, account, key or payment), run `node examples/first-evidence.mjs` after cloning this repository. It initializes MCP, lists tools, calculates 0.30 exactly, downloads the evidence package and checks hosted verification. [Example source](examples/first-evidence.mjs). Trial quotas apply; no automatic retries. External independence remains UNKNOWN.
 
-Run `python3 examples/x402-integration-check.py` for an explicitly invoked, non-paying contract/preflight smoke test of all nine x402 services. [Live input contracts](https://agents.datenschaz.de/_api/v1/x402-input-contracts) · [International invoice arithmetic examples](https://agents.datenschaz.de/x402-international-invoice.json). No execution, wallet or payment required; external independent acceptance remains open.
+Run `node examples/x402-conformance-check.mjs` for an explicitly invoked, non-paying conformance check of the eleven published x402 routes and MCP discovery. The older `python3 examples/x402-integration-check.py` remains a historical nine-service contract/preflight check. [Live input contracts](https://agents.datenschaz.de/_api/v1/x402-input-contracts) · [International invoice arithmetic examples](https://agents.datenschaz.de/x402-international-invoice.json). No execution, wallet or payment required; external independent acceptance remains open.
 
 ## Reproducible evaluation and workflows
 
