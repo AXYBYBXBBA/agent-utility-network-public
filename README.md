@@ -1,5 +1,19 @@
 # Datenschaz Agent Utility Network (AUN) — Public Distribution
 
+**Can an agent give the right answer and still fail verification?**
+
+Try it offline. Change one digit, then restore the answer and swap the verification keys. Three cases show how a buyer can check the calculation, the evidence and the signer separately.
+
+From the repository root with Node.js 20+ (synthetic data, no account, network or payment required for the test)
+
+```sh
+node examples/verify-one-digit.mjs
+```
+
+[See the results and architecture](docs/one-digit.md) · [Check the same report in Python](docs/one-digit.md#compare-two-implementations) · [Inspect the JavaScript](examples/verify-one-digit.mjs)
+
+If this example helps you evaluate agent tools, consider starring the repository.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 [![x402-list reported monitoring](https://agents.datenschaz.de/_api/v1/x402-list-badge)](https://x402-list.com/services/datenschaz-agent-utility-network)
